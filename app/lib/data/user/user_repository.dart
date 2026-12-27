@@ -9,7 +9,7 @@ abstract interface class UserRepository {
   /// คืนข้อมูลหลังแก้แล้ว เอาไปใส่ใน AuthState.updateUser ให้ชื่อในหน้าอื่นเปลี่ยนตาม
   Future<AppUser> update({required String name, required String phone});
 
-  /// ส่งรูปจากที่อยู่ไฟล์ในเครื่อง ไม่เกิน 5 MB
+  /// ส่งรูปจากที่อยู่ไฟล์ในเครื่อง ต้องเล็กกว่า 4 MB
   Future<AppUser> uploadPhoto(String filePath);
 
   /// รหัสเดิมผิดจะโยน AppException 400

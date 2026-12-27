@@ -35,7 +35,7 @@ API ในหัวข้อ "มีแล้ว" ทดลองเรียก
 | `POST /api/auth/google` | G01 | `{id_token}` | เหมือน login |
 | `GET /api/user/profile` | G01 C17 C18 A14 | - | `{id,name,email,role,phone,profileImage,isLineConnected,isTelegramConnected,notifyTelegram,...}` |
 | `PUT /api/user/profile` | C18 A14 | `{name?, phone?}` | `{message}` |
-| `POST /api/user/upload-profile` | C18 | ไฟล์ช่อง `profile_image` ไม่เกิน 5 MB (JPEG PNG WebP) | `{message, imageUrl}` |
+| `POST /api/user/upload-profile` | C18 | ไฟล์ช่อง `profile_image` ต้องเล็กกว่า 4 MB (JPEG PNG WebP) ใหญ่กว่านี้เซิร์ฟเวอร์ไม่รับ | `{message, imageUrl}` |
 | `POST /api/user/telegram/link-token` | C17 | - | `{token, deep_link, expires_in}` เปิด `deep_link` เพื่อเชื่อม |
 | `POST /api/user/telegram/toggle` | C17 | `{status: true/false}` | `{message}` |
 | `DELETE /api/user/telegram/disconnect` | C17 | - | `{message}` |
@@ -186,7 +186,7 @@ Copy-Item backend\.env.example backend\.env
 notepad backend\.env
 ```
 
-แก้ใน Notepad สองบรรทัด ตั้งรหัสเองอย่างน้อย 8 ตัว รหัสนี้อยู่ในเครื่องเราเท่านั้น ห้ามวางในแชตหรือ commit
+แก้ใน Notepad สองบรรทัด ตั้งรหัสเองอย่างน้อย 8 ตัว ใช้แค่ตัวอักษรอังกฤษกับตัวเลข (ถ้ามี `$` รหัสอาจไม่ตรงกับที่พิมพ์) รหัสนี้อยู่ในเครื่องเราเท่านั้น ห้ามวางในแชตหรือ commit
 
 ```
 SEED_ADMIN_PASSWORD=
