@@ -1,0 +1,9 @@
+{
+  "message": "เข้าสู่ระบบสำเร็จ",
+  "token": "<โทเคนยาว ๆ ที่ได้จากเซิร์ฟเวอร์>",
+  "user": {
+    "email": "caregiver.seed@example.com",
+    "name": "คุณดวงใจ รักษ์ดี",
+    "role": "caregiver"
+  }
+}

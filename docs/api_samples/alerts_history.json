@@ -1,0 +1,53 @@
+[
+  {
+    "id": 40,
+    "created_at": "2026-12-27T16:44:50.414018+07:00",
+    "device_mac": "02:5E:ED:00:00:01",
+    "event_type": "needs_help",
+    "confidence": 0.6466,
+    "decibel_level": -21.3,
+    "is_resolved": true,
+    "audio_url": "/api/audio/seed-20261227-164450-39.wav",
+    "status": "resolved",
+    "patient_name": "นายบุญมี ศรีสุข",
+    "room_number": "101",
+    "mic_levels": [
+      0.62,
+      0.646
+    ]
+  },
+  {
+    "id": 39,
+    "created_at": "2026-12-27T08:43:41+07:00",
+    "device_mac": "02:5E:ED:00:00:02",
+    "event_type": "needs_help",
+    "confidence": 0.7651,
+    "decibel_level": -11.7,
+    "is_resolved": false,
+    "audio_url": "/api/audio/seed-20261227-084341-38.wav",
+    "status": "needs_help",
+    "patient_name": "นางสมพร แก้วใส",
+    "room_number": "102",
+    "mic_levels": [
+      0.805,
+      0.805
+    ]
+  },
+  {
+    "id": 38,
+    "created_at": "2026-12-27T05:34:50+07:00",
+    "device_mac": "02:5E:ED:00:00:03",
+    "event_type": "needs_help",
+    "confidence": 0.8622,
+    "decibel_level": -24.4,
+    "is_resolved": true,
+    "audio_url": "/api/audio/seed-20261227-053450-37.wav",
+    "status": "resolved",
+    "patient_name": "นายเฉลิม ทองดี",
+    "room_number": "103",
+    "mic_levels": [
+      0.593,
+      0.201
+    ]
+  }
+]

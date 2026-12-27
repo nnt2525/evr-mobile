@@ -1,0 +1,23 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "mac_address": "02:5E:ED:00:00:01",
+      "patient_name": "นายบุญมี ศรีสุข",
+      "device_name": "ไมค์หัวเตียง",
+      "status": "online",
+      "is_active": true,
+      "is_verified": true
+    },
+    {
+      "id": 2,
+      "mac_address": "02:5E:ED:00:00:02",
+      "patient_name": "นางสมพร แก้วใส",
+      "device_name": "ไมค์ทางเดินห้องน้ำ",
+      "status": "online",
+      "is_active": true,
+      "is_verified": true
+    }
+  ],
+  "message": "ดึงข้อมูลสำเร็จ"
+}

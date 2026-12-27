@@ -1,0 +1,12 @@
+[
+  {
+    "id": 39,
+    "created_at": "2026-12-27T08:43:41+07:00",
+    "device_mac": "02:5E:ED:00:00:02",
+    "event_type": "needs_help",
+    "audio_url": "/api/audio/seed-20261227-084341-38.wav",
+    "status": "needs_help",
+    "patient_name": "นางสมพร แก้วใส",
+    "room_number": "102"
+  }
+]

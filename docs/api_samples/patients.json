@@ -1,0 +1,72 @@
+[
+  {
+    "ID": 1,
+    "CreatedAt": "2026-12-27T17:04:50.403159+07:00",
+    "UpdatedAt": "2026-12-27T17:05:27.466258+07:00",
+    "DeletedAt": null,
+    "Name": "นายบุญมี ศรีสุข",
+    "Age": 79,
+    "Gender": "ชาย",
+    "RoomNumber": "101",
+    "MedicalCondition": "ความดันโลหิตสูง",
+    "Caregivers": null,
+    "DeviceAssignments": [
+      {
+        "ID": 1,
+        "CreatedAt": "2026-12-27T17:04:50.409477+07:00",
+        "UpdatedAt": "2026-12-27T17:04:50.409477+07:00",
+        "DeletedAt": null,
+        "device_id": 1,
+        "patient_id": 1,
+        "device_name": "ไมค์หัวเตียง",
+        "device": {
+          "ID": 1,
+          "CreatedAt": "2026-12-27T17:04:50.408572+07:00",
+          "UpdatedAt": "2026-12-27T17:04:50.408572+07:00",
+          "DeletedAt": null,
+          "mac_address": "02:5E:ED:00:00:01",
+          "ip_address": "192.168.1.101",
+          "status": "online",
+          "is_active": true,
+          "is_verified": true
+        }
+      }
+    ],
+    "DetectionLogs": null
+  },
+  {
+    "ID": 2,
+    "CreatedAt": "2026-12-27T17:04:50.405112+07:00",
+    "UpdatedAt": "2026-12-27T17:05:27.469129+07:00",
+    "DeletedAt": null,
+    "Name": "นางสมพร แก้วใส",
+    "Age": 74,
+    "Gender": "หญิง",
+    "RoomNumber": "102",
+    "MedicalCondition": "เบาหวาน",
+    "Caregivers": null,
+    "DeviceAssignments": [
+      {
+        "ID": 2,
+        "CreatedAt": "2026-12-27T17:04:50.410846+07:00",
+        "UpdatedAt": "2026-12-27T17:04:50.410846+07:00",
+        "DeletedAt": null,
+        "device_id": 2,
+        "patient_id": 2,
+        "device_name": "ไมค์ทางเดินห้องน้ำ",
+        "device": {
+          "ID": 2,
+          "CreatedAt": "2026-12-27T17:04:50.410291+07:00",
+          "UpdatedAt": "2026-12-27T17:04:50.410291+07:00",
+          "DeletedAt": null,
+          "mac_address": "02:5E:ED:00:00:02",
+          "ip_address": "192.168.1.102",
+          "status": "online",
+          "is_active": true,
+          "is_verified": true
+        }
+      }
+    ],
+    "DetectionLogs": null
+  }
+]

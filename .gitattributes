@@ -1,0 +1,10 @@
+# ให้ทุกเครื่องใช้การขึ้นบรรทัดแบบเดียวกัน ไม่งั้น Windows กับ Mac จะเห็นไฟล์เปลี่ยนทั้งไฟล์
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
+*.ttf binary
+*.wav binary
+*.jar binary

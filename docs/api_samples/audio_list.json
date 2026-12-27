@@ -1,0 +1,14 @@
+[
+  {
+    "filename": "seed-20261129-231337-01.wav",
+    "size_bytes": 32044,
+    "created_at": "2026-12-27T17:04:50.41090147+07:00",
+    "url": "http://localhost:8080/api/audio/seed-20261129-231337-01.wav"
+  },
+  {
+    "filename": "seed-20261201-072819-02.wav",
+    "size_bytes": 32044,
+    "created_at": "2026-12-27T17:04:50.41490147+07:00",
+    "url": "http://localhost:8080/api/audio/seed-20261201-072819-02.wav"
+  }
+]

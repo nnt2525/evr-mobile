@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "ผู้ดูแลระบบ (ตัวอย่าง)",
+    "email": "admin.seed@example.com",
+    "is_verified": true,
+    "phone": "",
+    "profile": "",
+    "role": "admin",
+    "patients": null,
+    "is_linked_line": false,
+    "is_telegram_connected": false,
+    "TelegramMapping": {
+      "ID": 0,
+      "UserID": 0,
+      "TelegramChatID": "",
+      "IsTelegramConnected": false,
+      "NotifyTelegram": false
+    },
+    "created_at": "2026-12-27T17:04:49.507647+07:00"
+  },
+  {
+    "id": 2,
+    "name": "คุณดวงใจ รักษ์ดี",
+    "email": "caregiver.seed@example.com",
+    "is_verified": true,
+    "phone": "081-234-5678",
+    "profile": "",
+    "role": "caregiver",
+    "patients": null,
+    "is_linked_line": false,
+    "is_telegram_connected": false,
+    "TelegramMapping": {
+      "ID": 0,
+      "UserID": 0,
+      "TelegramChatID": "",
+      "IsTelegramConnected": false,
+      "NotifyTelegram": false
+    },
+    "created_at": "2026-12-27T17:04:50.401385+07:00"
+  },
+  {
+    "id": 3,
+    "name": "คุณกมล ศรีงาม",
+    "email": "kamol@example.com",
+    "is_verified": true,
+    "phone": "",
+    "profile": "",
+    "role": "caregiver",
+    "patients": null,
+    "is_linked_line": false,
+    "is_telegram_connected": false,
+    "TelegramMapping": {
+      "ID": 0,
+      "UserID": 0,
+      "TelegramChatID": "",
+      "IsTelegramConnected": false,
+      "NotifyTelegram": false
+    },
+    "created_at": "2026-12-27T17:05:26.55795+07:00"
+  }
+]

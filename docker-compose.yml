@@ -1,0 +1,33 @@
+# ฐานข้อมูลสำหรับเครื่องของเราเท่านั้น ห้ามใช้ไฟล์นี้กับเซิร์ฟเวอร์จริง
+# ใช้พอร์ตคนละชุดกับโปรเจกต์ 1 (5433, 6379) จึงเปิดสองโปรเจกต์พร้อมกันได้
+# เปิด:  docker compose --env-file backend/.env up -d
+# ปิด:   docker compose --env-file backend/.env down
+name: evr-mobile
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER:-guardian}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me-dev-only}
+      POSTGRES_DB: ${DB_NAME:-guardian}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5434}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6380}:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:

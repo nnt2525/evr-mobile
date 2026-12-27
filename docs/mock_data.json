@@ -1,0 +1,515 @@
+{
+  "_readme": "ข้อมูลจำลองชุดเดียวของทั้งแอป (ชื่อคนสมมติทั้งหมด) ใช้สร้าง Mock repository ให้ทุกหน้าแสดงตัวเลขตรงกัน · days_ago = กี่วันก่อน (0 = วันนี้) + time เพื่อให้เปิดแอปวันไหนก็ดูเป็นปัจจุบัน · ตัวเลขสรุปทุกตัวให้คำนวณจากชุดนี้ ห้ามพิมพ์ค้างไว้ในหน้า",
+  "mock_accounts": [
+    {
+      "email": "duangjai@example.com",
+      "password": "demo1234",
+      "user_id": 2,
+      "note": "ผู้ดูแล (caregiver)"
+    },
+    {
+      "email": "somporn@example.com",
+      "password": "demo1234",
+      "user_id": 1,
+      "note": "ผู้ดูแลระบบ (admin)"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "คุณสมพร มั่นคง",
+      "email": "somporn@example.com",
+      "phone": "089-765-4321",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "name": "คุณดวงใจ รักษ์ดี",
+      "email": "duangjai@example.com",
+      "phone": "081-234-5678",
+      "role": "caregiver"
+    },
+    {
+      "id": 3,
+      "name": "คุณกมล ศรีงาม",
+      "email": "kamol@example.com",
+      "phone": "082-345-6789",
+      "role": "caregiver"
+    },
+    {
+      "id": 4,
+      "name": "คุณนภา ทองคำ",
+      "email": "napa@example.com",
+      "phone": "083-456-7890",
+      "role": "caregiver"
+    },
+    {
+      "id": 5,
+      "name": "คุณพิชัย สุขดี",
+      "email": "pichai@example.com",
+      "phone": "084-567-8901",
+      "role": "caregiver"
+    }
+  ],
+  "patients": [
+    {
+      "id": 1,
+      "name": "นายสมชาย ใจดี",
+      "gender": "ชาย",
+      "age": 78,
+      "room": "A-301",
+      "condition": "ความดันโลหิตสูง",
+      "relative_name": "คุณสมหญิง (ลูกสาว)",
+      "relative_phone": "086-111-2222",
+      "caregiver_ids": [
+        2
+      ]
+    },
+    {
+      "id": 2,
+      "name": "นางสาวมานี สุขใจ",
+      "gender": "หญิง",
+      "age": 72,
+      "room": "B-205",
+      "condition": "เบาหวาน",
+      "relative_name": "คุณมานะ (น้องชาย)",
+      "relative_phone": "086-222-3333",
+      "caregiver_ids": [
+        2
+      ]
+    },
+    {
+      "id": 3,
+      "name": "นางสมศรี ทองดี",
+      "gender": "หญิง",
+      "age": 81,
+      "room": "A-105",
+      "condition": "โรคหัวใจ",
+      "relative_name": "คุณสมศักดิ์ (ลูกชาย)",
+      "relative_phone": "086-333-4444",
+      "caregiver_ids": [
+        2
+      ]
+    },
+    {
+      "id": 4,
+      "name": "นายวิชัย ศรีสุข",
+      "gender": "ชาย",
+      "age": 69,
+      "room": "C-102",
+      "condition": "อัมพฤกษ์ซีกซ้าย",
+      "relative_name": "คุณวิภา (ภรรยา)",
+      "relative_phone": "086-444-5555",
+      "caregiver_ids": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": 5,
+      "name": "นางบุญมี แก้วใส",
+      "gender": "หญิง",
+      "age": 85,
+      "room": "C-108",
+      "condition": "ความจำเสื่อม",
+      "relative_name": "คุณบุญส่ง (ลูกชาย)",
+      "relative_phone": "086-555-6666",
+      "caregiver_ids": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": 6,
+      "name": "นายสุรชัย พึ่งบุญ",
+      "gender": "ชาย",
+      "age": 74,
+      "room": "B-110",
+      "condition": "",
+      "relative_name": "",
+      "relative_phone": "",
+      "caregiver_ids": []
+    }
+  ],
+  "devices": [
+    {
+      "id": 1,
+      "mac": "AA:BB:CC:DD:EE:01",
+      "name": "หัวเตียงห้อง A-301",
+      "zone": "อาคาร A ชั้น 3",
+      "patient_id": 1,
+      "status": "online",
+      "is_active": true,
+      "registered_days_ago": 14
+    },
+    {
+      "id": 2,
+      "mac": "AA:BB:CC:DD:EE:02",
+      "name": "หัวเตียงห้อง B-205",
+      "zone": "อาคาร B ชั้น 2",
+      "patient_id": 2,
+      "status": "online",
+      "is_active": true,
+      "registered_days_ago": 14
+    },
+    {
+      "id": 3,
+      "mac": "AA:BB:CC:DD:EE:03",
+      "name": "หัวเตียงห้อง A-105",
+      "zone": "อาคาร A ชั้น 1",
+      "patient_id": 3,
+      "status": "online",
+      "is_active": true,
+      "registered_days_ago": 14
+    },
+    {
+      "id": 5,
+      "mac": "AA:BB:CC:DD:EE:05",
+      "name": "หัวเตียงห้อง C-102",
+      "zone": "อาคาร C ชั้น 1",
+      "patient_id": 4,
+      "status": "offline",
+      "is_active": true,
+      "registered_days_ago": 13
+    },
+    {
+      "id": 6,
+      "mac": "AA:BB:CC:DD:EE:06",
+      "name": "หัวเตียงห้อง C-108",
+      "zone": "อาคาร C ชั้น 1",
+      "patient_id": 5,
+      "status": "offline",
+      "is_active": true,
+      "registered_days_ago": 13
+    },
+    {
+      "id": 7,
+      "mac": "AA:BB:CC:DD:EE:07",
+      "name": "",
+      "zone": "",
+      "patient_id": null,
+      "status": "online",
+      "is_active": true,
+      "registered_days_ago": 1
+    },
+    {
+      "id": 8,
+      "mac": "AA:BB:CC:DD:EE:08",
+      "name": "",
+      "zone": "อาคาร D ชั้น 1",
+      "patient_id": null,
+      "status": "offline",
+      "is_active": false,
+      "registered_days_ago": 1
+    },
+    {
+      "id": 9,
+      "mac": "AA:BB:CC:DD:EE:09",
+      "name": "",
+      "zone": "อาคาร D ชั้น 2",
+      "patient_id": null,
+      "status": "online",
+      "is_active": true,
+      "registered_days_ago": 0
+    }
+  ],
+  "alerts": [
+    {
+      "id": 6,
+      "patient_id": 1,
+      "device_id": 1,
+      "days_ago": 0,
+      "time": "14:32",
+      "confidence": 0.91,
+      "mic_levels": [
+        0.767,
+        0.75
+      ],
+      "audio_seconds": 2,
+      "acknowledged_by": null,
+      "ack_after_seconds": null,
+      "resolved_by": null,
+      "resolved_after_seconds": null,
+      "result": "",
+      "finding": "",
+      "action": ""
+    },
+    {
+      "id": 5,
+      "patient_id": 2,
+      "device_id": 2,
+      "days_ago": 0,
+      "time": "14:27",
+      "confidence": 0.94,
+      "mic_levels": [
+        0.8,
+        0.683
+      ],
+      "audio_seconds": 2,
+      "acknowledged_by": 2,
+      "ack_after_seconds": 60,
+      "resolved_by": null,
+      "resolved_after_seconds": null,
+      "result": "",
+      "finding": "",
+      "action": ""
+    },
+    {
+      "id": 4,
+      "patient_id": 5,
+      "device_id": 6,
+      "days_ago": 2,
+      "time": "19:08",
+      "confidence": 0.88,
+      "mic_levels": [
+        0.733,
+        0.717
+      ],
+      "audio_seconds": 2,
+      "acknowledged_by": 3,
+      "ack_after_seconds": 90,
+      "resolved_by": 3,
+      "resolved_after_seconds": 720,
+      "result": "เหตุจริง ต้องช่วยเหลือ",
+      "finding": "ผู้ป่วยหาทางไปห้องน้ำไม่เจอ ตกใจ",
+      "action": "พาไปห้องน้ำและพากลับเตียง"
+    },
+    {
+      "id": 3,
+      "patient_id": 1,
+      "device_id": 1,
+      "days_ago": 5,
+      "time": "03:25",
+      "confidence": 0.86,
+      "mic_levels": [
+        0.7,
+        0.7
+      ],
+      "audio_seconds": 2,
+      "acknowledged_by": 2,
+      "ack_after_seconds": 72,
+      "resolved_by": 2,
+      "resolved_after_seconds": 900,
+      "result": "เหตุจริง ต้องช่วยเหลือ",
+      "finding": "เวียนศีรษะ ลุกจากเตียงไม่ไหว",
+      "action": "วัดความดัน ให้นอนพัก แจ้งพยาบาล"
+    },
+    {
+      "id": 2,
+      "patient_id": 4,
+      "device_id": 5,
+      "days_ago": 9,
+      "time": "06:12",
+      "confidence": 0.83,
+      "mic_levels": [
+        0.667,
+        0.65
+      ],
+      "audio_seconds": 2,
+      "acknowledged_by": 3,
+      "ack_after_seconds": 102,
+      "resolved_by": 3,
+      "resolved_after_seconds": 600,
+      "result": "เหตุจริง ต้องช่วยเหลือ",
+      "finding": "พลิกตัวแล้วเกือบตกเตียง",
+      "action": "พยุงกลับและยกราวกันตก"
+    },
+    {
+      "id": 1,
+      "patient_id": 3,
+      "device_id": 3,
+      "days_ago": 13,
+      "time": "20:40",
+      "confidence": 0.79,
+      "mic_levels": [
+        0.717,
+        0.417
+      ],
+      "audio_seconds": 2,
+      "acknowledged_by": 2,
+      "ack_after_seconds": 66,
+      "resolved_by": 2,
+      "resolved_after_seconds": 300,
+      "result": "แจ้งผิด ไม่มีเหตุ",
+      "finding": "เสียงจากโทรทัศน์",
+      "action": "ลดเสียงโทรทัศน์"
+    }
+  ],
+  "care_notes": [
+    {
+      "id": 3,
+      "patient_id": 1,
+      "category": "vital",
+      "days_ago": 0,
+      "time": "08:10",
+      "detail": "ความดัน 145/90 ชีพจร 82 ให้ยาความดันตามเวลาแล้ว",
+      "author_id": 2
+    },
+    {
+      "id": 2,
+      "patient_id": 1,
+      "category": "food_med",
+      "days_ago": 1,
+      "time": "18:30",
+      "detail": "ทานข้าวได้ครึ่งจาน ดื่มน้ำ 2 แก้ว ยาเย็นครบ",
+      "author_id": 2
+    },
+    {
+      "id": 1,
+      "patient_id": 1,
+      "category": "symptom",
+      "days_ago": 2,
+      "time": "22:05",
+      "detail": "บ่นปวดเข่าซ้าย นอนไม่ค่อยหลับ แจ้งพยาบาลแล้ว",
+      "author_id": 2
+    }
+  ],
+  "care_note_categories": {
+    "vital": "วัดสัญญาณชีพ",
+    "food_med": "อาหาร / ยา",
+    "symptom": "อาการ",
+    "other": "อื่น ๆ"
+  },
+  "visit_rounds": [
+    {
+      "id": 1,
+      "patient_id": 1,
+      "topic": "ตรวจเยี่ยม",
+      "every_hours": 2,
+      "start": "08:00",
+      "end": "20:00",
+      "enabled": true
+    },
+    {
+      "id": 2,
+      "patient_id": 2,
+      "topic": "วัดน้ำตาล",
+      "every_hours": 4,
+      "start": "07:00",
+      "end": "19:00",
+      "enabled": true
+    },
+    {
+      "id": 3,
+      "patient_id": 5,
+      "topic": "ตรวจเยี่ยม",
+      "every_hours": 3,
+      "start": "08:00",
+      "end": "20:00",
+      "enabled": false
+    }
+  ],
+  "announcements": [
+    {
+      "id": 2,
+      "title": "ซ้อมแผนอพยพ",
+      "body": "ขอให้ผู้ดูแลทุกคนเข้าร่วมซ้อมแผนอพยพ เวลา 09:00 ที่ลานหน้าอาคาร A",
+      "days_ago": 0,
+      "time": "10:15",
+      "push_sent": true,
+      "read_by": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 1,
+      "title": "ชาร์จแบตบอร์ดสำรองทุกวันศุกร์",
+      "body": "ตรวจไฟสถานะบอร์ดและเปลี่ยนแบตสำรองที่ห้องพยาบาล",
+      "days_ago": 4,
+      "time": "09:00",
+      "push_sent": false,
+      "read_by": [
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "inbox": [
+    {
+      "id": 6,
+      "type": "emergency",
+      "source": "push",
+      "title": "ขอความช่วยเหลือ · ห้อง A-301",
+      "body": "นายสมชาย ใจดี · ความมั่นใจ 91%",
+      "days_ago": 0,
+      "time": "14:32",
+      "route": "/alert/6/live",
+      "is_read": false
+    },
+    {
+      "id": 5,
+      "type": "emergency",
+      "source": "push",
+      "title": "ขอความช่วยเหลือ · ห้อง B-205",
+      "body": "นางสาวมานี สุขใจ · ความมั่นใจ 94%",
+      "days_ago": 0,
+      "time": "14:27",
+      "route": "/alert/5",
+      "is_read": false
+    },
+    {
+      "id": 4,
+      "type": "device",
+      "source": "push",
+      "title": "บอร์ดหัวเตียง C-102 ออฟไลน์",
+      "body": "ขาดการเชื่อมต่อเกิน 10 นาที",
+      "days_ago": 0,
+      "time": "13:05",
+      "route": "/patient/4",
+      "is_read": true
+    },
+    {
+      "id": 3,
+      "type": "round",
+      "source": "local",
+      "title": "ถึงเวลาตรวจเยี่ยม นายสมชาย",
+      "body": "ห้อง A-301 · รอบ 12:00",
+      "days_ago": 0,
+      "time": "12:00",
+      "route": "/rounds",
+      "is_read": true
+    },
+    {
+      "id": 2,
+      "type": "announcement",
+      "source": "push",
+      "title": "ประกาศ: ซ้อมแผนอพยพ",
+      "body": "จากผู้ดูแลระบบ · เข้าร่วม 09:00",
+      "days_ago": 0,
+      "time": "10:15",
+      "route": null,
+      "is_read": true
+    },
+    {
+      "id": 1,
+      "type": "resolved",
+      "source": "push",
+      "title": "ช่วยเหลือเรียบร้อย · ห้อง C-108",
+      "body": "นางบุญมี แก้วใส · ปิดเหตุโดยคุณกมล",
+      "days_ago": 2,
+      "time": "19:20",
+      "route": "/alert/4",
+      "is_read": true
+    }
+  ],
+  "pending_actions": [
+    {
+      "id": 1,
+      "type": "care_note.create",
+      "title": "เพิ่มบันทึกการดูแล",
+      "subtitle": "นายสมชาย ใจดี",
+      "time": "14:41"
+    },
+    {
+      "id": 2,
+      "type": "alert.resolve",
+      "title": "ปิดเหตุ ห้อง B-205",
+      "subtitle": "นางสาวมานี สุขใจ",
+      "time": "14:44"
+    }
+  ]
+}

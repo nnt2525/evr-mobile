@@ -1,0 +1,40 @@
+# ---------- ความลับ ห้ามขึ้น GitHub (สไลด์ Chapter 0) ----------
+.env
+.env.*
+!.env.example
+key.properties
+*.jks
+*.keystore
+google-services.json
+GoogleService-Info.plist
+firebase_options.dart
+*service-account*.json
+*firebase-adminsdk*.json
+
+# ---------- Flutter / Android ----------
+build/
+.dart_tool/
+.fvm/
+.flutter-plugins
+.flutter-plugins-dependencies
+.gradle/
+local.properties
+captures/
+*.iml
+*.apk
+*.aab
+
+# ---------- Backend ----------
+backend/audio_recordings/
+backend/negative/
+backend/profile/
+backend/main
+backend/*.exe
+backend/go_backend
+
+# ---------- เครื่องของแต่ละคน ----------
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+.claude/settings.local.json

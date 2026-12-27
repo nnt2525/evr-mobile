@@ -1,0 +1,13 @@
+{
+  "email": "caregiver.seed@example.com",
+  "id": 2,
+  "isLineConnected": false,
+  "isTelegramConnected": false,
+  "name": "คุณดวงใจ รักษ์ดี",
+  "notifyLine": false,
+  "notifyTelegram": false,
+  "notifyWeb": true,
+  "phone": "081-234-5678",
+  "profileImage": "",
+  "role": "caregiver"
+}
