@@ -105,7 +105,7 @@ if len(input.CaregiverIDs) > 0 {
 | API | ส่งไป | ได้กลับ |
 |---|---|---|
 | `GET /api/alerts/:id` | - | ข้อมูลเหตุครบชุดสำหรับ C02 C03 (ดูตัวอย่างด้านล่าง) |
-| `PUT /api/alerts/:id/acknowledge` | - | `{message, acknowledged_by_name, acknowledged_at}` · มีคนรับทราบไปแล้ว 409 พร้อมชื่อคนนั้น |
+| `PUT /api/alerts/:id/acknowledge` | - | `{message, acknowledged_by_name, acknowledged_at}` · มีคนรับทราบไปแล้ว 409 ใส่ชื่อในข้อความเลย เช่น `{"error": "คุณกมล ศรีงาม รับทราบไปแล้วเมื่อ 14:32 น."}` เพราะแอปแสดงข้อความนี้ตรง ๆ |
 | `PUT /api/alerts/:id/resolve` (เพิ่มของเดิม) | `{result?, finding?, action?}` | เหมือนเดิม ไม่ส่งอะไรมาต้องยังใช้ได้ เพราะเว็บเรียกแบบนั้น |
 | `GET /api/alerts` และ `/history` (เพิ่มช่อง) | - | เพิ่ม `patient_id, acknowledged_by_name, acknowledged_at, resolved_by_name, resolved_at, result` (`patient_id` ใช้นับ "มีเหตุค้าง" ใน C06 และสีวงกลมของผู้ป่วย) |
 | `POST /api/user/fcm-token` | `{token, platform:"android"}` | `{message}` ส่งซ้ำได้ ไม่เกิดแถวใหม่ |
@@ -155,7 +155,7 @@ if len(input.CaregiverIDs) > 0 {
 | `DELETE /api/patients/:id/devices/:deviceId` | - | ยกเลิกการผูก |
 | `POST /api/auth/register` (เพิ่มช่อง) | `phone?` | เหมือนเดิม |
 | `POST /api/auth/resend-verification` | `{email}` | 200 เสมอ ไม่ถี่กว่า 10 นาทีต่ออีเมล |
-| `DELETE /api/user/account` | `{password}` | ลบข้อมูลส่วนตัวออกจริง ไม่ใช่ลบแบบซ่อน เพราะเป็นเงื่อนไขของ Google Play |
+| `DELETE /api/user/account` | `{password}` | ลบข้อมูลส่วนตัวออกจริง ไม่ใช่ลบแบบซ่อน เพราะเป็นเงื่อนไขของ Google Play · รหัสผิด 400 ห้ามใช้ 401 เพราะแอปจะเข้าใจว่าบัตรผ่านหมดอายุแล้วพาออกจากระบบ |
 
 `category` มี 4 ค่า: `vital` วัดสัญญาณชีพ · `food_med` อาหาร/ยา · `symptom` อาการ · `other` อื่น ๆ
 `client_id` คือรหัสสุ่มที่แอปสร้างตอนบันทึก ใช้กันข้อมูลซ้ำเวลาส่งงานค้างหลังเน็ตกลับมา
@@ -201,3 +201,20 @@ go run .
 ```
 
 เปิด `http://localhost:8090/api/health` เห็น `"status":"ok"` แปลว่าใช้ได้ บัญชีตัวอย่างคือ `admin.seed@example.com` และ `caregiver.seed@example.com` ใช้รหัสที่ตั้งไว้ข้างบน
+
+สมัครสมาชิกใหม่กับเซิร์ฟเวอร์ในเครื่อง อีเมลยืนยันจะส่งไม่ออก เพราะยังไม่ได้ตั้งค่า Gmail บัญชีใหม่จึงล็อกอินไม่ได้ (403) ให้ใช้บัญชีผู้ดูแลระบบเรียก `PUT /api/admin/users/:id` ตั้ง `is_verified` เป็น `true` โดยส่งช่องอื่นไปให้ครบ
+
+## รัน test ของ backend
+
+```powershell
+cd backend
+go test ./...
+```
+
+เครื่องที่ไม่มี gcc (ตัวแปลภาษา C) จะขึ้น FAIL 21 ข้อ พร้อมข้อความ `go-sqlite3 requires cgo` แปลว่า test เหล่านั้นไม่ได้รัน ไม่ใช่โค้ดผิด ถ้าอยากรันให้ครบ ติดตั้ง gcc แล้วเปิดหน้าต่าง PowerShell ใหม่
+
+```powershell
+winget install -e --id BrechtSanders.WinLibs.POSIX.UCRT
+```
+
+โค้ดที่คัดลอกมาผ่านครบทั้ง 47 ข้อ (ลองเมื่อ 28 ธ.ค. 2569)

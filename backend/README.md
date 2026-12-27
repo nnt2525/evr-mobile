@@ -1,12 +1,13 @@
 # Go Backend
 
-Fiber + GORM + PostgreSQL + Redis — ภาพรวมทั้งระบบอยู่ใน `../CLAUDE.md` และ `../docs/ARCHITECTURE.md`
+Fiber + GORM + PostgreSQL + Redis — คัดลอกจากโปรเจกต์ 1 (commit `7820c3b`) แล้วเพิ่มของแอปมือถือ
+รายการ API และวิธีเปิดในเครื่องทีละขั้นอยู่ใน `../docs/api.md`
 
 ```powershell
 cd backend
 copy .env.example .env   # ครั้งแรก แล้วใส่ค่าจริง
-go run .                 # http://localhost:8080
-go test ./...
+go run .                 # http://localhost:8090
+go test ./...            # เครื่องที่ไม่มี gcc ดู "รัน test ของ backend" ใน ../docs/api.md
 ```
 
 ## ข้อมูลตัวอย่าง (seed) — ใช้เฉพาะตอนพัฒนา

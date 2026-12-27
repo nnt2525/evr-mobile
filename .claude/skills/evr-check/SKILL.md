@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 1. งานรอบนี้คือข้อไหนในตารางท้าย `docs/git.md` ดูจากวันที่วันนี้
 2. อยู่บน `main` ล่าสุด ไม่มีไฟล์ค้าง ไม่มี Pull Request ที่ยังไม่รวม (`gh pr list`)
-3. `flutter analyze`, `flutter test`, `flutter build apk --debug` ผ่าน ถ้ามีงาน backend ให้ `go test ./...` ด้วย
+3. `flutter analyze`, `flutter test`, `flutter build apk --debug` ผ่าน ถ้ามีงาน backend ให้ `go test ./...` ด้วย (เครื่องที่ไม่มี gcc ดู "รัน test ของ backend" ท้าย `docs/api.md`)
 4. นับหน้าที่ทำเสร็จของแต่ละคนจากโค้ดจริง ไม่ใช่จากตารางในคู่มือ หน้าเปล่าไม่นับ และหน้าที่ตารางใน `docs/pages.md` เขียนว่าไม่นับก็ไม่นับ
 5. ทุก route เปิดได้และ Back กลับได้ และตั้งแต่ 29 ม.ค. 2570 ไม่ควรเหลือหน้าไหนที่มีป้าย "ข้อมูลจำลอง" เมื่อรันด้วย `USE_MOCK=false`
 6. ไม่มีไฟล์ความลับใน `git ls-files` และในประวัติ (`git log --all --name-only`)
