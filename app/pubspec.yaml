@@ -1,0 +1,44 @@
+name: evr
+description: "EVR Mobile – แอปผู้ดูแลผู้ป่วยของระบบ AI Emergency Voice Rescuer (วิชา 226314)"
+publish_to: 'none'
+
+# เลขเวอร์ชัน: ตัวหน้า + คือเลขที่คนเห็น ตัวหลังคือลำดับไฟล์ที่อัป Play Store ต้องเพิ่มทุกครั้งที่อัป
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations: # ข้อความของระบบเป็นภาษาไทย เช่น ปฏิทินเลือกวัน
+    sdk: flutter
+  intl: any # ใช้รุ่นเดียวกับที่ flutter_localizations กำหนด
+  go_router: ^17.0.0 # พาไปหน้าต่าง ๆ ด้วยที่อยู่แบบ /patients
+  provider: ^6.1.5 # แชร์ข้อมูลที่ทั้งแอปใช้ เช่น ใครล็อกอินอยู่
+  dio: ^5.9.0 # เรียก API ของเซิร์ฟเวอร์
+  flutter_secure_storage: ^11.2.0 # เก็บบัตรผ่าน (token) แบบเข้ารหัส
+  sqflite: ^2.4.2 # ฐานข้อมูล SQLite ในเครื่อง
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  shared_preferences: ^2.5.3 # จำค่าตั้งค่าเล็ก ๆ
+  mobile_scanner: ^7.5.1 # สแกน QR ด้วยกล้อง
+  qr_flutter: ^4.1.0 # วาด QR
+  permission_handler: ^12.0.1 # ขอสิทธิ์ เช่น กล้อง
+  image_picker: ^1.2.3 # เลือกรูปโปรไฟล์
+  just_audio: ^0.10.6 # เล่นไฟล์เสียง
+  fl_chart: ^1.3.2 # วาดกราฟ
+  url_launcher: ^6.3.1 # เปิดลิงก์ และโทรออก
+  firebase_core: ^5.1.0
+  firebase_messaging: ^17.0.1 # รับแจ้งเตือนจากเซิร์ฟเวอร์ (Push)
+  flutter_local_notifications: ^22.3.3 # แจ้งเตือนที่ตั้งไว้ในเครื่อง
+  timezone: ^0.11.2 # ตั้งเวลาแจ้งเตือนตามเวลาไทย
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true

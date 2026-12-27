@@ -1,0 +1,24 @@
+{
+  // กด F5 ใน VS Code แล้วเลือกแบบที่จะรัน
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "EVR: ข้อมูลจำลอง",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "app",
+      "program": "lib/main.dart"
+    },
+    {
+      "name": "EVR: backend ในเครื่อง (emulator)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "app",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--dart-define=USE_MOCK=false",
+        "--dart-define=API_BASE_URL=http://10.0.2.2:8090"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# คัดลอกไฟล์นี้เป็น android/key.properties แล้วใส่ค่าจริง ห้าม commit key.properties และไฟล์ .jks
+# สร้างไฟล์กุญแจ (ทำครั้งเดียว เก็บสำรองไว้สองที่นอก repo):
+#   keytool -genkey -v -keystore %USERPROFILE%\evr-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+storePassword=<รหัสผ่านไฟล์กุญแจ>
+keyPassword=<รหัสผ่านกุญแจ>
+keyAlias=upload
+# Windows ต้องเขียน \\ สองตัว
+storeFile=C:\\Users\\<ชื่อผู้ใช้>\\evr-upload.jks
