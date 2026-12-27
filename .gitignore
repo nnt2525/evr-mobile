@@ -10,6 +10,8 @@ GoogleService-Info.plist
 firebase_options.dart
 *service-account*.json
 *firebase-adminsdk*.json
+*serviceAccount*.json
+*service_account*.json
 
 # ---------- Flutter / Android ----------
 build/
