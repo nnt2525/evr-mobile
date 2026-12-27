@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -21,20 +22,32 @@ class AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: shell,
-      bottomNavigationBar: DecoratedBox(
-        decoration: const BoxDecoration(
-          border: Border(top: BorderSide(color: AppColors.border)),
-        ),
-        child: NavigationBar(
-          selectedIndex: shell.currentIndex,
-          // แตะแท็บเดิมซ้ำ = กลับไปหน้าแรกของแท็บนั้น
-          onDestinationSelected: (index) =>
-              shell.goBranch(index, initialLocation: index == shell.currentIndex),
-          destinations: [
-            for (final tab in tabs) NavigationDestination(icon: Icon(tab.icon), label: tab.label),
-          ],
+    // กด Back ที่แท็บอื่นจะกลับแท็บแรกก่อน กดที่แท็บแรกจึงออกจากแอป เหมือนแอป Android ทั่วไป
+    return PopScope(
+      canPop: shell.currentIndex == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) shell.goBranch(0);
+      },
+      child: Scaffold(
+        body: shell,
+        bottomNavigationBar: GestureDetector(
+          // ตอนรันแบบ debug กดค้างที่แถบนี้จะเปิดหน้ารวมลิงก์ทุกหน้า
+          onLongPress: kDebugMode ? () => context.push('/dev/pages') : null,
+          child: DecoratedBox(
+            decoration: const BoxDecoration(
+              border: Border(top: BorderSide(color: AppColors.border)),
+            ),
+            child: NavigationBar(
+              selectedIndex: shell.currentIndex,
+              // แตะแท็บเดิมซ้ำ = กลับไปหน้าแรกของแท็บนั้น
+              onDestinationSelected: (index) =>
+                  shell.goBranch(index, initialLocation: index == shell.currentIndex),
+              destinations: [
+                for (final tab in tabs)
+                  NavigationDestination(icon: Icon(tab.icon), label: tab.label, tooltip: ''),
+              ],
+            ),
+          ),
         ),
       ),
     );

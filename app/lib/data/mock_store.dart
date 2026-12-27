@@ -25,6 +25,9 @@ class MockStore {
   Map<String, dynamic> _tables = {};
   Future<void>? _loading;
 
+  /// เวลารอของแต่ละคำสั่ง ตอนรัน test ตั้งเป็นศูนย์
+  Duration delay = const Duration(milliseconds: 300);
+
   /// ขนาดของไฟล์ข้อมูลจำลอง ใช้แทนขนาดฐานข้อมูลในหน้า C19
   int fileBytes = 0;
 
@@ -46,7 +49,7 @@ class MockStore {
   List<MockRow> _table(String name) => _tables[name] as List<MockRow>;
 
   /// กลับไปเป็นค่าเริ่มต้นตามไฟล์ ใช้ตอนเริ่ม test แต่ละตัว
-  Future<void> reset() => _loading = _load();
+  Future<void> reset() => _load();
 
   Future<void> _load() async {
     final text = await rootBundle.loadString('assets/mock/mock_data.json');
@@ -68,8 +71,8 @@ class MockStore {
   /// ทุกคำสั่งของตัวจำลองเรียกบรรทัดนี้ก่อน: อ่านไฟล์ถ้ายังไม่ได้อ่าน
   /// แล้วหน่วงเล็กน้อย จะได้เห็นหน้าตาตอนกำลังโหลดเหมือนรอเซิร์ฟเวอร์จริง
   Future<void> wait() async {
-    await (_loading ?? reset());
-    await Future<void>.delayed(const Duration(milliseconds: 300));
+    if (_tables.isEmpty) await (_loading ??= _load());
+    await Future<void>.delayed(delay);
   }
 
   static DateTime _dateOf(MockRow row) {
@@ -95,8 +98,8 @@ class MockStore {
 
   AppUser? _signedIn;
 
-  /// AuthState เรียกทุกครั้งที่ล็อกอินหรือออกจากระบบ (null = ไม่มีใครล็อกอิน)
-  void signIn(AppUser? user) => _signedIn = user;
+  /// AuthState เรียกทุกครั้งที่ล็อกอิน ตัวจำลองจะได้รู้ว่าต้องแสดงผู้ป่วยของใคร
+  void signIn(AppUser user) => _signedIn = user;
 
   /// แถวของคนที่ล็อกอินอยู่
   /// บัญชีจริงจากเซิร์ฟเวอร์ไม่มีในข้อมูลจำลอง ให้ใช้คนแรกที่สิทธิ์เดียวกันแทน

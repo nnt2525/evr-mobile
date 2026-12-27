@@ -92,18 +92,23 @@ ThemeData buildAppTheme() {
     surfaceTint: Colors.transparent, // ไม่ให้พื้นขาวกลายเป็นสีอมฟ้าตอนเลื่อน
   );
 
+  // Flutter เว้นช่องไฟเพิ่มให้ภาษาอังกฤษ ภาษาไทยจะดูห่างเกินไป จึงตั้งเป็น 0 ทุกแบบ
+  TextStyle style(double size, FontWeight weight, [Color? color]) =>
+      TextStyle(fontSize: size, fontWeight: weight, color: color, letterSpacing: 0);
+
   // ชื่อสไตล์ตัวหนังสือที่หน้าจอเรียกใช้ เช่น Theme.of(context).textTheme.titleMedium
-  const text = TextTheme(
-    headlineSmall: TextStyle(fontSize: 22, fontWeight: FontWeight.w700), // หัวเรื่องใหญ่ในหน้า
-    titleLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w700), // ชื่อหน้าบนแถบบน
-    titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w600), // หัวข้อและชื่อในการ์ด
-    titleSmall: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-    bodyLarge: TextStyle(fontSize: 16), // ข้อความในช่องกรอก
-    bodyMedium: TextStyle(fontSize: 14), // ข้อความทั่วไป
-    bodySmall: TextStyle(fontSize: 13, color: AppColors.textSecondary), // ข้อความรอง
-    labelLarge: TextStyle(fontSize: 15, fontWeight: FontWeight.w600), // บนปุ่ม
-    labelMedium: TextStyle(fontSize: 14, fontWeight: FontWeight.w500), // ชื่อช่องกรอก
-    labelSmall: TextStyle(fontSize: 12, fontWeight: FontWeight.w600), // ในป้ายสถานะ
+  final text = TextTheme(
+    headlineMedium: style(26, FontWeight.w700), // หัวเรื่องของหน้าก่อนล็อกอิน
+    headlineSmall: style(22, FontWeight.w700), // หัวเรื่องใหญ่ในหน้า
+    titleLarge: style(18, FontWeight.w700), // ชื่อหน้าบนแถบบน
+    titleMedium: style(16, FontWeight.w600), // หัวข้อและชื่อในการ์ด
+    titleSmall: style(14, FontWeight.w600),
+    bodyLarge: style(16, FontWeight.w400), // ข้อความในช่องกรอก
+    bodyMedium: style(14, FontWeight.w400), // ข้อความทั่วไป
+    bodySmall: style(13, FontWeight.w400, AppColors.textSecondary), // ข้อความรอง
+    labelLarge: style(15, FontWeight.w600), // บนปุ่ม
+    labelMedium: style(14, FontWeight.w500), // ชื่อช่องกรอก
+    labelSmall: style(12, FontWeight.w600), // ในป้ายสถานะ
   );
 
   final controlShape = RoundedRectangleBorder(

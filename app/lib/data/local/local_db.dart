@@ -22,7 +22,14 @@ class LocalDb {
   Future<Database>? _opening;
 
   /// เปิดฐานข้อมูล ครั้งแรกจะสร้างไฟล์และตารางให้
-  Future<Database> get database => _opening ??= _open();
+  Future<Database> get database async {
+    try {
+      return await (_opening ??= _open());
+    } catch (_) {
+      _opening = null; // เปิดไม่สำเร็จ ครั้งหน้าต้องลองใหม่ ไม่จำความล้มเหลวไว้
+      rethrow;
+    }
+  }
 
   Future<Database> _open() async => openDatabase(
     p.join(await getDatabasesPath(), fileName),

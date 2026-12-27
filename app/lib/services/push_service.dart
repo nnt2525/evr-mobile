@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 
+import '../data/data_changes.dart';
 import '../data/repos.dart';
 import 'notification_service.dart';
 
@@ -94,12 +95,13 @@ class PushService {
 
   /// ตอนแอปเปิดอยู่ Android ไม่แสดง Push ให้ จึงแสดงเป็นแจ้งเตือนในเครื่องแทน
   Future<void> _showInApp(RemoteMessage message) async {
+    dataChanges.notify(); // เช่น มีเหตุใหม่ หน้าที่เปิดอยู่ต้องโหลดข้อมูลใหม่
     final notification = message.notification;
     if (notification == null) return;
+    // เลข id ของ Android ต้องเป็นบวกและไม่เกิน 31 บิต
+    final id = message.messageId.hashCode & 0x7fffffff;
     await NotificationService.instance.show(
-      id:
-          message.messageId.hashCode &
-          0x7fffffff, // เลข id ของ Android ต้องเป็นบวกและไม่เกิน 31 บิต
+      id: id,
       channel: channelFor(message.data),
       title: notification.title ?? '',
       body: notification.body ?? '',
