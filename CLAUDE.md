@@ -57,7 +57,7 @@ pages/     auth alerts patients history rounds account admin
 - ห้าม overflow (แถบเหลืองดำ): เนื้อหายาวต้องเลื่อนได้ ข้อความใน `Row` ต้องมี `Expanded` หรือ `Flexible` ต้องผ่านที่จอ 360×640 และตัวอักษร 1.3 เท่า
 - ปุ่มและจุดกดสูงอย่างน้อย 48
 - หน้าที่ไม่มีแถบเมนูล่าง ให้ครอบ `body` ด้วย `SafeArea` ไม่งั้นของล่างสุดจะอยู่ใต้แถบปุ่มของ Android 15 ขึ้นไป
-- เปิดหน้าลูกใช้ `context.push` สลับแท็บใช้ `context.go` ปุ่ม Back ต้องกลับหน้าเดิมได้
+- เปิดหน้าลูกใช้ `context.push` เปิดหน้าใหม่แทนหน้านี้ (เช่น บันทึกฟอร์มแล้วไปหน้ารายละเอียด) ใช้ `context.pushReplacement` สลับแท็บใช้ `context.go` ปุ่ม Back ต้องกลับหน้าเดิมได้
 - ฟอร์มใช้ `Form` + `TextFormField` + `validator` ข้อความเตือนเป็นภาษาไทย และ `dispose` controller ทุกตัว
 - ลบข้อมูลต้องมีกล่องยืนยันก่อน
 - ตัวเลขสรุปคำนวณจากข้อมูลเสมอ ห้ามพิมพ์ค้างในหน้า
@@ -107,6 +107,6 @@ flutter test
 
 ## เอกสาร
 
-`docs/pages.md` รายการหน้า · `docs/api.md` API ที่มีแล้วและที่ต้องเพิ่ม · `docs/api_samples/` คำตอบจริงจากเซิร์ฟเวอร์ · `docs/database.md` ตารางข้อมูล · `docs/mock_data.json` ข้อมูลจำลอง · `docs/git.md` วิธีใช้ Git
+`docs/skeleton.md` โครงของแอปและเรื่องที่ต้องตกลงกัน · `docs/pages.md` รายการหน้า · `docs/api.md` API ที่มีแล้วและที่ต้องเพิ่ม · `docs/api_samples/` คำตอบจริงจากเซิร์ฟเวอร์ · `docs/database.md` ตารางข้อมูล · `docs/mock_data.json` ข้อมูลจำลอง · `docs/git.md` วิธีใช้ Git
 
 โค้ดตัวอย่างของอาจารย์: https://github.com/wattanapong/226314-Project-Example ใช้ดูวิธีเขียน ห้ามคัดลอกหน้าจอมาทั้งหน้า

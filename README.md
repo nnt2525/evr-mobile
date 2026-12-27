@@ -67,6 +67,7 @@ flutter run
 
 ## เอกสาร
 
+- [docs/skeleton.md](docs/skeleton.md) โครงของแอป อ่านก่อนทำหน้าแรก มีคำถามติว 10 ข้อ
 - [docs/pages.md](docs/pages.md) หน้าทั้งหมด ใครทำ อยู่ไฟล์ไหน
 - [docs/api.md](docs/api.md) API ที่มีแล้ว ที่ต้องเพิ่ม และวิธีเปิด backend
 - [docs/database.md](docs/database.md) ER diagram และตาราง SQLite
