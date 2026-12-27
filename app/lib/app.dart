@@ -76,7 +76,7 @@ class _EvrAppState extends State<EvrApp> {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       title: 'EVR',
-      debugShowCheckedModeBanner: false, // มุมนี้ใช้แสดงป้าย "ข้อมูลจำลอง" แทน
+      debugShowCheckedModeBanner: false, // ปิดป้าย DEBUG มุมขวาบน ไม่ให้บังปุ่มบนแถบชื่อหน้า
       theme: buildAppTheme(),
       locale: const Locale('th'), // ปฏิทินและปุ่มสำเร็จรูปของ Flutter เป็นภาษาไทย
       supportedLocales: const [Locale('th')],

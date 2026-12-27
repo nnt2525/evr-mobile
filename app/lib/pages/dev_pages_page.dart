@@ -22,16 +22,18 @@ class DevPagesPage extends StatelessWidget {
     final user = auth.isLoggedIn ? auth.user : null;
     return Scaffold(
       appBar: AppBar(title: const Text('หน้าทั้งหมด')),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSizes.page),
-        children: [
-          InfoBox(
-            tone: Tone.blue,
-            title: user == null ? 'ยังไม่ได้ล็อกอิน' : 'ล็อกอินอยู่: ${user.name}',
-            message: 'แถวสีจางคือหน้าที่สิทธิ์นี้เปิดไม่ได้ ต้องเปลี่ยนบัญชีก่อน',
-          ),
-          for (final owner in PageOwner.values) ..._ownerSection(context, owner, user),
-        ],
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(AppSizes.page),
+          children: [
+            InfoBox(
+              tone: Tone.blue,
+              title: user == null ? 'ยังไม่ได้ล็อกอิน' : 'ล็อกอินอยู่: ${user.name}',
+              message: 'แถวสีจางคือหน้าที่สิทธิ์นี้เปิดไม่ได้ ต้องเปลี่ยนบัญชีก่อน',
+            ),
+            for (final owner in PageOwner.values) ..._ownerSection(context, owner, user),
+          ],
+        ),
       ),
     );
   }

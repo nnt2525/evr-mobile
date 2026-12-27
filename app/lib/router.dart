@@ -82,7 +82,10 @@ GoRouter createRouter(AuthState auth) => GoRouter(
       [
         _page('C01', '/home', (state) => const DashboardPage()),
         _page('C06', '/patients', (state) => const PatientsPage()),
-        _page('C05', '/notifications', (state) => const NotificationsPage()),
+        _page('C05', '/notifications', (state) {
+          final id = int.tryParse(state.uri.queryParameters['announcement'] ?? '');
+          return NotificationsPage(key: ValueKey(id), announcementId: id);
+        }),
         _page('C11', '/history', (state) {
           final tab = HistoryTab.values.asNameMap()[state.uri.queryParameters['tab']];
           // key เปลี่ยนเมื่อ ?tab= เปลี่ยน หน้าจึงเปิดแท็บใหม่ให้ถูก

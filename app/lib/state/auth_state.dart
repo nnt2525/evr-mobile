@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../data/app_exception.dart';
 import '../data/local/local_db.dart';
 import '../data/mock_store.dart';
 import '../data/repos.dart';
@@ -40,13 +41,26 @@ class AuthState extends ChangeNotifier {
   /// ตอนเปิดแอป: บัตรผ่านเดิมยังใช้ได้ไหม ถ้าได้ก็ไม่ต้องล็อกอินใหม่
   Future<void> init() async {
     try {
-      final user = await Repos.auth.restoreSession();
+      final user = await _restoreUser();
       if (user != null) await _signIn(user);
     } catch (error) {
       debugPrint('ใช้บัตรผ่านเดิมไม่สำเร็จ ให้ล็อกอินใหม่: $error');
     }
     _isReady = true;
     notifyListeners();
+  }
+
+  /// ใครล็อกอินค้างอยู่ (null = ต้องล็อกอินใหม่)
+  Future<AppUser?> _restoreUser() async {
+    try {
+      return await Repos.auth.restoreSession();
+    } on AppException catch (error) {
+      // ไม่มีเน็ตไม่ได้แปลว่าบัตรผ่านหมดอายุ ให้เข้าด้วยคนเดิม จะได้เปิดดูข้อมูลที่เก็บในเครื่องได้
+      if (error.isServerDown) return _settings.lastUser;
+      _sessionExpired = true;
+      await Repos.auth.logout(); // ทิ้งบัตรผ่านที่ใช้ไม่ได้แล้ว
+      return null;
+    }
   }
 
   /// ล็อกอินไม่สำเร็จจะโยน AppException ให้หน้า G01 แสดงข้อความ
@@ -56,9 +70,10 @@ class AuthState extends ChangeNotifier {
   }
 
   /// เรียกหลังแก้ชื่อหรือรูปในหน้า C18 หน้าอื่นที่แสดงชื่อจะเปลี่ยนตาม
-  void updateUser(AppUser user) {
+  Future<void> updateUser(AppUser user) async {
     _user = user;
     notifyListeners();
+    await _settings.setLastUser(user);
   }
 
   Future<void> logout() async {
@@ -66,6 +81,7 @@ class AuthState extends ChangeNotifier {
     // ยกเลิก Push ก่อนทิ้งบัตรผ่าน เซิร์ฟเวอร์จะได้รู้ว่าเป็นใคร
     await PushService.instance.unregisterDevice();
     await _clearDevice();
+    await _settings.forgetLastUser();
     await Repos.auth.logout();
     notifyListeners();
   }
@@ -74,7 +90,7 @@ class AuthState extends ChangeNotifier {
     // เปลี่ยนคนใช้เครื่องนี้ ต้องล้างข้อมูลผู้ป่วยของคนก่อน
     final lastUserId = _settings.lastUserId;
     if (lastUserId != null && lastUserId != user.id) await _clearDevice();
-    await _settings.setLastUserId(user.id);
+    await _settings.setLastUser(user);
     _user = user;
     _isLoggedIn = true;
     _sessionExpired = false;

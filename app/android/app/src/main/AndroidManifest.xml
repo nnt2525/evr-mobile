@@ -9,7 +9,9 @@
     <!-- ตั้งเวลาแจ้งเตือนใหม่หลังปิดเปิดเครื่อง -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 
+    <!-- allowBackup=false: ไม่ให้ Android สำรองข้อมูลผู้ป่วยขึ้นบัญชี Google ของเจ้าของเครื่อง -->
     <application
+        android:allowBackup="false"
         android:label="EVR"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

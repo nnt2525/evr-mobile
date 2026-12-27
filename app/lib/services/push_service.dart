@@ -40,7 +40,8 @@ class PushService {
       if (launchMessage != null) launchRoute = routeFor(launchMessage.data);
       _ready = true;
     } catch (error) {
-      debugPrint('ยังไม่ได้ตั้งค่า Firebase จึงไม่ได้รับ Push แต่แอปยังใช้งานได้: $error');
+      final reason = '$error'.split('\n').first; // บรรทัดถัดไปเป็นรายละเอียดของ Java ยาวมาก
+      debugPrint('ยังไม่ได้ตั้งค่า Firebase จึงไม่ได้รับ Push แต่แอปยังใช้งานได้: $reason');
     }
   }
 
@@ -49,6 +50,7 @@ class PushService {
     {'type': 'emergency', 'alert_id': final id} => '/alert/$id/live',
     {'type': 'resolved', 'alert_id': final id} => '/alert/$id',
     {'type': 'device', 'patient_id': final id} => '/patient/$id',
+    {'type': 'announcement', 'announcement_id': final id} => '/notifications?announcement=$id',
     _ => '/notifications',
   };
 

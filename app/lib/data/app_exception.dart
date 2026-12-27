@@ -11,6 +11,9 @@ class AppException implements Exception {
   /// ช่องในฟอร์มที่ผิด ถ้าเซิร์ฟเวอร์บอกมา เช่น boardId
   final String? field;
 
+  /// ไม่มีเน็ตหรือเซิร์ฟเวอร์ล่ม (500 ขึ้นไป) ไม่ใช่เพราะคำขอผิด ให้ใช้ข้อมูลที่เก็บในเครื่องแทนได้
+  bool get isServerDown => statusCode == null || statusCode! >= 500;
+
   @override
   String toString() => message;
 }

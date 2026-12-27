@@ -26,8 +26,9 @@ class AppUser {
   });
 
   /// รับได้ทั้ง /api/user/profile และ /api/admin/users ซึ่งตั้งชื่อช่องไม่เหมือนกัน
+  /// ใช้กับคำตอบของ /api/auth/login ไม่ได้ เพราะไม่มี id (ดู data/auth/auth_repository.dart)
   factory AppUser.fromJson(Map<String, dynamic> json) => AppUser(
-    id: asInt(json['id']),
+    id: json['id'] as int, // ไม่มี id ให้ error ทันที ดีกว่าได้ 0 แล้วจำผิดคน
     name: asText(json['name']),
     email: asText(json['email']),
     role: json['role'] == 'admin' ? UserRole.admin : UserRole.caregiver,
@@ -39,6 +40,19 @@ class AppUser {
     isTelegramConnected: asBool(json['isTelegramConnected'] ?? json['is_telegram_connected']),
     notifyTelegram: asBool(json['notifyTelegram']),
   );
+
+  /// ใช้จำคนที่ล็อกอินไว้ในเครื่อง ชื่อช่องเหมือน /api/user/profile จึงอ่านกลับด้วย fromJson ได้
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'email': email,
+    'role': role.name,
+    'phone': phone,
+    'profileImage': photoUrl,
+    'isLineConnected': isLineConnected,
+    'isTelegramConnected': isTelegramConnected,
+    'notifyTelegram': notifyTelegram,
+  };
 
   final int id;
   final String name;

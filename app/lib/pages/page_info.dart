@@ -67,7 +67,7 @@ final allPages = <PageInfo>[
     'C05',
     'กล่องการแจ้งเตือน',
     PageOwner.nont,
-    ['/notifications'],
+    ['/notifications', '/notifications?announcement=2'],
     topics: [Topic.inbox, Topic.announcement],
   ),
   PageInfo(

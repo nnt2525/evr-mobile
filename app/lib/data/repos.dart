@@ -46,6 +46,9 @@ enum Topic {
 /// ต่อของจริงแล้ว (/evr-api หรือ /evr-local) ให้แก้บรรทัดของเรื่องนั้น เช่น
 ///   static PatientRepository patient = useMock ? PatientMock() : PatientApi(ApiClient.instance);
 /// หน้าจอไม่ต้องแก้ เพราะทั้งสองตัวทำตามรายการคำสั่งเดียวกัน เรื่องที่ยังไม่แก้จะใช้ข้อมูลจำลองต่อไป
+///
+/// เซิร์ฟเวอร์ยังมีไม่ครบทุกคำสั่ง ให้เริ่มจาก `class UserApi extends UserMock`
+/// แล้วเขียนทับเฉพาะคำสั่งที่มีแล้ว ป้าย "ข้อมูลจำลอง" จะยังอยู่จนกว่าจะเปลี่ยนเป็น implements
 abstract final class Repos {
   static AuthRepository auth = AuthMock();
   static AlertRepository alert = AlertMock();
