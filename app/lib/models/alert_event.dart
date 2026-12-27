@@ -42,7 +42,7 @@ class AlertEvent {
   });
 
   /// รับได้ทั้งแบบรายการ (/api/alerts, /api/alerts/history) และแบบหนึ่งเหตุ (/api/alerts/:id)
-  /// แบบหนึ่งเหตุมีข้อมูลผู้ป่วยซ้อนอยู่ในช่อง patient แบบรายการมีแค่ชื่อกับห้อง
+  /// แบบหนึ่งเหตุมีข้อมูลผู้ป่วยซ้อนอยู่ในช่อง patient แบบรายการมีแค่ชื่อ ห้อง และ patient_id
   factory AlertEvent.fromJson(Map<String, dynamic> json) {
     final patient = json['patient'] as Map<String, dynamic>? ?? const {};
     final micLevels = json['mic_levels'] as List?; // [ซ้าย, ขวา] เหตุเก่าเป็น null ได้

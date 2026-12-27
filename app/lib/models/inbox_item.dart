@@ -30,7 +30,8 @@ class InboxItem {
   final String body;
   final DateTime receivedAt;
 
-  /// แตะแล้วเปิดหน้าไหน (null = ไม่มีหน้าให้เปิด เช่น ประกาศ)
+  /// แตะแล้วเปิดหน้าไหน (null = ไม่มีหน้าให้เปิด)
+  /// ประกาศไม่มีหน้าของตัวเอง จึงเป็น /notifications?announcement=2 เลขท้ายคือ id ของประกาศ
   final String? route;
   final bool isRead;
 }

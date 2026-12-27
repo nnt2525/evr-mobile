@@ -16,7 +16,7 @@ class LocalDataMock implements LocalDataRepository, MockData {
       patientCount: _store.myPatients.length,
       alertCount: _store.myAlerts.where((alert) => alert.createdAt.isAfter(monthAgo)).length,
       databaseBytes: _store.fileBytes,
-      pendingCount: _store.pendingActions.length,
+      pendingCount: _store.mine(_store.pendingActions).length,
     );
   }
 
@@ -24,7 +24,7 @@ class LocalDataMock implements LocalDataRepository, MockData {
   Future<List<PendingAction>> pendingActions() async {
     await _store.wait();
     return [
-      for (final row in _store.pendingActions)
+      for (final row in _store.mine(_store.pendingActions))
         PendingAction(
           id: row['id'],
           type: row['type'],
@@ -38,9 +38,9 @@ class LocalDataMock implements LocalDataRepository, MockData {
   @override
   Future<int> retryPending() async {
     await _store.wait();
-    final sent = _store.pendingActions.length; // ตัวจำลองส่งสำเร็จทุกงาน
-    _store.pendingActions.clear();
+    final rows = _store.mine(_store.pendingActions);
+    rows.forEach(_store.pendingActions.remove); // ตัวจำลองส่งสำเร็จทุกงาน
     dataChanges.notify();
-    return sent;
+    return rows.length;
   }
 }

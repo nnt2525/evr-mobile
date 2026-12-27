@@ -13,6 +13,7 @@ abstract interface class PatientRepository {
   Future<Patient> create(Patient patient, {Device? device, String deviceName = ''});
 
   /// บันทึกทับทุกช่องของผู้ป่วยคนนี้ ไม่แตะบอร์ดและผู้ดูแล
+  /// ช่องที่ฟอร์มไม่มีให้ส่งค่าเดิมมาด้วย เช่น A03 ไม่มีชื่อและเบอร์ญาติ
   Future<void> update(Patient patient);
 
   Future<void> delete(int id);

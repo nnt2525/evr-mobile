@@ -61,9 +61,10 @@ class MockStore {
         if (rows is List) name: List<MockRow>.from(rows),
     };
     // ในไฟล์เก็บเป็น "กี่วันก่อน เวลาเท่าไร" แปลงเป็นวันเวลาจริงใส่ช่อง at
+    final now = DateTime.now();
     for (final table in [alerts, careNotes, announcements, inbox, pendingActions]) {
       for (final row in table) {
-        row['at'] = _dateOf(row);
+        row['at'] = timeOf(row, now);
       }
     }
   }
@@ -75,11 +76,20 @@ class MockStore {
     await Future<void>.delayed(delay);
   }
 
-  static DateTime _dateOf(MockRow row) {
-    final today = DateTime.now();
+  /// แถวของวันนี้อยู่ไม่เกิน 14:44 ถ้าเพิ่มแถวที่ช้ากว่านี้ต้องแก้เลขนี้ด้วย
+  static const _latestTime = Duration(hours: 14, minutes: 45);
+
+  /// วันเวลาจริงของแถว
+  /// เปิดแอปก่อน 14:45 จะย่อเวลาของวันนี้ลงตามส่วน เช่น ตอนเที่ยง เหตุ 14:32 จะเป็น 11:49
+  /// ไม่งั้นจะมีเหตุที่ยังไม่เกิด ลำดับก่อนหลังยังเหมือนเดิม
+  static DateTime timeOf(MockRow row, DateTime now) {
     final [hour, minute] = (row['time'] as String).split(':').map(int.parse).toList();
     final daysAgo = row['days_ago'] as int? ?? 0;
-    return DateTime(today.year, today.month, today.day - daysAgo, hour, minute);
+    final time = Duration(hours: hour, minutes: minute);
+    final midnight = DateTime(now.year, now.month, now.day - daysAgo);
+    final passed = now.difference(midnight);
+    if (passed >= _latestTime) return midnight.add(time);
+    return midnight.add(time * (passed.inSeconds / _latestTime.inSeconds));
   }
 
   // หาแถว
@@ -89,6 +99,10 @@ class MockStore {
       find(table, id) ?? (throw const AppException('ไม่พบข้อมูล', statusCode: 404));
 
   MockRow? find(List<MockRow> table, int? id) => table.where((row) => row['id'] == id).firstOrNull;
+
+  /// ชื่อผู้ใช้จากเลข id (null = ยังไม่มีคนทำ เช่น เหตุที่ยังไม่มีคนรับทราบ)
+  String? userName(int? id) =>
+      id == null ? null : find(users, id)?['name'] ?? 'ผู้ใช้ที่ลบบัญชีแล้ว';
 
   /// เลข id ของแถวใหม่ = เลขมากสุดบวกหนึ่ง
   int nextId(List<MockRow> table) =>
@@ -118,6 +132,17 @@ class MockStore {
   /// ผู้ดูแลเห็นเฉพาะผู้ป่วยของตัวเอง ผู้ดูแลระบบเห็นทุกคน กติกาเดียวกับเซิร์ฟเวอร์
   Iterable<MockRow> get myPatients =>
       patients.where((row) => isAdmin || (row['caregiver_ids'] as List).contains(currentUserId));
+
+  /// แถวของผู้ป่วยที่ฉันมีสิทธิ์ดู ไม่มีสิทธิ์จะโยน 403
+  MockRow myPatient(int id) {
+    final row = byId(patients, id);
+    if (myPatients.contains(row)) return row;
+    throw const AppException('ไม่มีสิทธิ์ดูผู้ป่วยคนนี้', statusCode: 403);
+  }
+
+  /// ตารางที่ของจริงอยู่ในเครื่องของแต่ละคน (rounds inbox pendingActions) เอาเฉพาะแถวของฉัน
+  List<MockRow> mine(List<MockRow> table) =>
+      table.where((row) => row['user_id'] == currentUserId).toList();
 
   /// เหตุของผู้ป่วยที่ฉันเห็นได้ ใหม่สุดก่อน
   List<AlertEvent> get myAlerts {
@@ -202,9 +227,9 @@ class MockStore {
       micRight: row['mic_levels'][1],
       audioUrl: row['audio_deleted'] == true ? '' : '/api/audio/alert-${row['id']}.wav',
       isResolved: row['resolved_after_seconds'] != null,
-      acknowledgedByName: find(users, row['acknowledged_by'])?['name'],
+      acknowledgedByName: userName(row['acknowledged_by']),
       acknowledgedAt: after(row['ack_after_seconds']),
-      resolvedByName: find(users, row['resolved_by'])?['name'],
+      resolvedByName: userName(row['resolved_by']),
       resolvedAt: after(row['resolved_after_seconds']),
       result: row['result'],
       finding: row['finding'],

@@ -19,7 +19,7 @@ class PatientMock implements PatientRepository, MockData {
   @override
   Future<Patient> byId(int id) async {
     await _store.wait();
-    return _store.toPatient(_myRow(id));
+    return _store.toPatient(_store.myPatient(id));
   }
 
   @override
@@ -40,21 +40,21 @@ class PatientMock implements PatientRepository, MockData {
   @override
   Future<void> update(Patient patient) async {
     await _store.wait();
-    _myRow(patient.id).addAll(_fields(patient));
+    _store.myPatient(patient.id).addAll(_fields(patient));
     dataChanges.notify();
   }
 
   @override
   Future<void> delete(int id) async {
     await _store.wait();
-    _myRow(id); // ตรวจว่าเป็นผู้ป่วยของฉันก่อน
+    _store.myPatient(id); // ตรวจว่าเป็นผู้ป่วยของฉันก่อน
     _remove(id);
   }
 
   @override
   Future<void> bindDevice(int patientId, Device device, {required String deviceName}) async {
     await _store.wait();
-    _myRow(patientId);
+    _store.myPatient(patientId);
     _checkFree(device);
     _bind(patientId, device, deviceName);
     dataChanges.notify();
@@ -63,7 +63,7 @@ class PatientMock implements PatientRepository, MockData {
   @override
   Future<void> unbindDevice(int patientId, int deviceId) async {
     await _store.wait();
-    _myRow(patientId);
+    _store.myPatient(patientId);
     _store.byId(_store.devices, deviceId)['patient_id'] = null;
     dataChanges.notify();
   }
@@ -85,12 +85,6 @@ class PatientMock implements PatientRepository, MockData {
     await _store.wait();
     _store.byId(_store.patients, patient.id)['caregiver_ids'] = <dynamic>[...caregiverIds];
     dataChanges.notify();
-  }
-
-  MockRow _myRow(int id) {
-    final row = _store.byId(_store.patients, id);
-    if (_store.myPatients.contains(row)) return row;
-    throw const AppException('ไม่มีสิทธิ์ดูผู้ป่วยคนนี้', statusCode: 403);
   }
 
   Map<String, dynamic> _fields(Patient patient) => {

@@ -373,6 +373,7 @@
   "visit_rounds": [
     {
       "id": 1,
+      "user_id": 2,
       "patient_id": 1,
       "topic": "ตรวจเยี่ยม",
       "every_hours": 2,
@@ -382,6 +383,7 @@
     },
     {
       "id": 2,
+      "user_id": 2,
       "patient_id": 2,
       "topic": "วัดน้ำตาล",
       "every_hours": 4,
@@ -391,6 +393,7 @@
     },
     {
       "id": 3,
+      "user_id": 2,
       "patient_id": 5,
       "topic": "ตรวจเยี่ยม",
       "every_hours": 3,
@@ -431,6 +434,7 @@
   "inbox": [
     {
       "id": 6,
+      "user_id": 2,
       "type": "emergency",
       "source": "push",
       "title": "ขอความช่วยเหลือ · ห้อง A-301",
@@ -442,6 +446,7 @@
     },
     {
       "id": 5,
+      "user_id": 2,
       "type": "emergency",
       "source": "push",
       "title": "ขอความช่วยเหลือ · ห้อง B-205",
@@ -453,6 +458,7 @@
     },
     {
       "id": 4,
+      "user_id": 2,
       "type": "device",
       "source": "push",
       "title": "บอร์ดหัวเตียง C-102 ออฟไลน์",
@@ -464,6 +470,7 @@
     },
     {
       "id": 3,
+      "user_id": 2,
       "type": "round",
       "source": "local",
       "title": "ถึงเวลาตรวจเยี่ยม นายสมชาย",
@@ -475,17 +482,19 @@
     },
     {
       "id": 2,
+      "user_id": 2,
       "type": "announcement",
       "source": "push",
       "title": "ประกาศ: ซ้อมแผนอพยพ",
       "body": "จากผู้ดูแลระบบ · เข้าร่วม 09:00",
       "days_ago": 0,
       "time": "10:15",
-      "route": null,
+      "route": "/notifications?announcement=2",
       "is_read": true
     },
     {
       "id": 1,
+      "user_id": 2,
       "type": "resolved",
       "source": "push",
       "title": "ช่วยเหลือเรียบร้อย · ห้อง C-108",
@@ -499,6 +508,7 @@
   "pending_actions": [
     {
       "id": 1,
+      "user_id": 2,
       "type": "care_note.create",
       "title": "เพิ่มบันทึกการดูแล",
       "subtitle": "นายสมชาย ใจดี",
@@ -506,6 +516,7 @@
     },
     {
       "id": 2,
+      "user_id": 2,
       "type": "alert.resolve",
       "title": "ปิดเหตุ ห้อง B-205",
       "subtitle": "นางสาวมานี สุขใจ",

@@ -7,29 +7,31 @@ import 'inbox_repository.dart';
 class InboxMock implements InboxRepository, MockData {
   final _store = MockStore.instance;
 
+  List<MockRow> get _rows => _store.mine(_store.inbox);
+
   @override
   Future<List<InboxItem>> list() async {
     await _store.wait();
-    return _store.inbox.map(_toItem).toList()..sort((a, b) => b.receivedAt.compareTo(a.receivedAt));
+    return _rows.map(_toItem).toList()..sort((a, b) => b.receivedAt.compareTo(a.receivedAt));
   }
 
   @override
   Future<int> unreadCount() async {
     await _store.wait();
-    return _store.inbox.where((row) => row['is_read'] == false).length;
+    return _rows.where((row) => row['is_read'] == false).length;
   }
 
   @override
   Future<void> markRead(int id) async {
     await _store.wait();
-    _store.byId(_store.inbox, id)['is_read'] = true;
+    _store.byId(_rows, id)['is_read'] = true;
     dataChanges.notify();
   }
 
   @override
   Future<void> markAllRead() async {
     await _store.wait();
-    for (final row in _store.inbox) {
+    for (final row in _rows) {
       row['is_read'] = true;
     }
     dataChanges.notify();
@@ -46,6 +48,7 @@ class InboxMock implements InboxRepository, MockData {
     await _store.wait();
     _store.inbox.add({
       'id': _store.nextId(_store.inbox),
+      'user_id': _store.currentUserId,
       'type': type.name,
       'source': source.name,
       'title': title,

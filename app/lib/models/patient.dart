@@ -11,8 +11,9 @@ class Patient {
     required this.gender,
     required this.room,
     this.condition = '',
-    this.relativeName = '',
-    this.relativePhone = '',
+    // ต้องใส่เสมอแม้ฟอร์มไม่มีสองช่องนี้ (A03) ให้ส่งค่าเดิม ไม่งั้นเบอร์ญาติจะถูกเขียนทับเป็นค่าว่าง
+    required this.relativeName,
+    required this.relativePhone,
     this.devices = const [],
     this.caregivers = const [],
   });

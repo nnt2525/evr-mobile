@@ -11,16 +11,13 @@ class CareNoteMock implements CareNoteRepository, MockData {
   @override
   Future<List<CareNote>> list(int patientId) async {
     await _store.wait();
-    return [
-      for (final row in _store.careNotes)
-        if (row['patient_id'] == patientId) _toNote(row),
-    ]..sort((a, b) => b.notedAt.compareTo(a.notedAt));
+    return _rowsOf(patientId).map(_toNote).toList()..sort((a, b) => b.notedAt.compareTo(a.notedAt));
   }
 
   @override
   Future<CareNote> byId(int patientId, int id) async {
     await _store.wait();
-    return _toNote(_store.byId(_store.careNotes, id));
+    return _toNote(_store.byId(_rowsOf(patientId), id));
   }
 
   @override
@@ -31,6 +28,7 @@ class CareNoteMock implements CareNoteRepository, MockData {
     required String detail,
   }) async {
     await _store.wait();
+    _store.myPatient(patientId); // ตรวจว่าเป็นผู้ป่วยของฉันก่อน
     final row = <String, dynamic>{
       'id': _store.nextId(_store.careNotes),
       'patient_id': patientId,
@@ -67,6 +65,12 @@ class CareNoteMock implements CareNoteRepository, MockData {
     dataChanges.notify();
   }
 
+  /// บันทึกทั้งหมดของผู้ป่วยหนึ่งคน ซึ่งต้องเป็นผู้ป่วยของฉัน
+  List<MockRow> _rowsOf(int patientId) {
+    _store.myPatient(patientId);
+    return _store.careNotes.where((row) => row['patient_id'] == patientId).toList();
+  }
+
   MockRow _ownRow(int id) {
     final row = _store.byId(_store.careNotes, id);
     if (row['author_id'] == _store.currentUserId) return row;
@@ -80,6 +84,6 @@ class CareNoteMock implements CareNoteRepository, MockData {
     notedAt: row['at'],
     detail: row['detail'],
     authorId: row['author_id'],
-    authorName: _store.find(_store.users, row['author_id'])?['name'] ?? 'ผู้ใช้ที่ลบบัญชีแล้ว',
+    authorName: _store.userName(row['author_id'])!, // ทุกบันทึกมีคนเขียนเสมอ
   );
 }

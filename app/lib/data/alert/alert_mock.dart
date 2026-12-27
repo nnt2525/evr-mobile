@@ -88,6 +88,5 @@ class AlertMock implements AlertRepository, MockData {
   }
 
   /// ผ่านไปกี่วินาทีตั้งแต่เกิดเหตุ
-  /// เหตุจำลองของวันนี้อยู่ที่ 14:27 และ 14:32 ถ้าเปิดแอปก่อนเวลานั้นจะติดลบ ให้นับเป็น 1 นาทีแทน
-  int _secondsSince(DateTime time) => max(60, DateTime.now().difference(time).inSeconds);
+  int _secondsSince(DateTime time) => DateTime.now().difference(time).inSeconds;
 }
