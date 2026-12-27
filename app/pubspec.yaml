@@ -43,6 +43,8 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/mock/mock_data.json # ข้อมูลจำลองชุดเดียวของทั้งแอป (สำเนาจาก docs/mock_data.json)
+    - assets/audio/sample_alert.wav # เสียงตัวอย่าง 2 วินาที ใช้คู่กับข้อมูลจำลอง
     - assets/fonts/OFL.txt # สัญญาอนุญาตของฟอนต์ ต้องแนบไปกับแอป
   fonts:
     - family: IBMPlexSansThai

@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart' show TimeOfDay;
+
 // แปลงข้อมูลเป็นข้อความที่คนอ่าน: วันที่แบบ พ.ศ. เวลา ระดับเสียง ขนาดไฟล์
 // วันที่ในระบบเก็บเป็น ค.ศ. เสมอ แปลงเป็น พ.ศ. เฉพาะตอนแสดงบนจอ
 
@@ -41,6 +43,15 @@ String timeText(DateTime date) => '${_twoDigits(date.hour)}:${_twoDigits(date.mi
 /// 14:27:05
 String timeWithSeconds(DateTime date) => '${timeText(date)}:${_twoDigits(date.second)}';
 
+/// TimeOfDay (เวลาที่ไม่มีวันที่) เป็นข้อความ 08:00 ใช้เก็บลงตารางและแสดงบนจอ
+String clockTime(TimeOfDay time) => '${_twoDigits(time.hour)}:${_twoDigits(time.minute)}';
+
+/// ข้อความ 08:00 กลับเป็น TimeOfDay
+TimeOfDay parseClockTime(String text) {
+  final [hour, minute] = text.split(':').map(int.parse).toList();
+  return TimeOfDay(hour: hour, minute: minute);
+}
+
 /// เป็นวันเดียวกันไหม (ไม่สนเวลา)
 bool isSameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
 
@@ -73,6 +84,13 @@ String minutesNumber(Duration duration) => (duration.inSeconds / 60).toStringAsF
 
 /// 78 วินาที → 1.3 นาที
 String minutesText(Duration duration) => '${minutesNumber(duration)} นาที';
+
+/// ค่าเฉลี่ยของช่วงเวลา (null = ไม่มีให้เฉลี่ย)
+Duration? averageDuration(Iterable<Duration> durations) {
+  if (durations.isEmpty) return null;
+  final total = durations.fold(Duration.zero, (sum, duration) => sum + duration);
+  return total ~/ durations.length;
+}
 
 /// 0:02 (นาที:วินาที)
 String clockText(Duration duration) =>
