@@ -195,8 +195,9 @@ ThemeData buildAppTheme() {
       showCheckmark: false,
       shape: const StadiumBorder(),
       side: const BorderSide(color: AppColors.fieldBorder),
-      labelStyle: text.titleSmall?.copyWith(color: AppColors.text),
-      secondaryLabelStyle: text.titleSmall?.copyWith(color: Colors.white), // ตอนถูกเลือก
+      labelStyle: text.titleSmall?.copyWith(fontFamily: _fontFamily, color: AppColors.text),
+      // ตอนถูกเลือก
+      secondaryLabelStyle: text.titleSmall?.copyWith(fontFamily: _fontFamily, color: Colors.white),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: AppColors.surface,

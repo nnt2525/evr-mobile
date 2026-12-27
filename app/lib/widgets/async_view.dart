@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../data/app_exception.dart';
 import '../data/data_changes.dart';
-import 'dialogs.dart';
+import '../theme.dart';
+import 'info_box.dart';
 import 'state_views.dart';
 
 /// ส่วนของหน้าที่ต้องรอข้อมูล จัดการให้ครบ 4 สภาพ: กำลังโหลด ว่าง ผิดพลาด มีข้อมูล
 /// ดึงหน้าลงเพื่อโหลดใหม่ได้ และโหลดใหม่เองเมื่อหน้าอื่นแก้ข้อมูล (ดู data/data_changes.dart)
+/// โหลดใหม่ไม่สำเร็จ ข้อมูลเดิมยังอยู่ และมีกล่องเตือนด้านบนว่าไม่ใช่ข้อมูลล่าสุด
 ///
 /// AsyncView(
 ///   load: Repos.patient.list,
@@ -20,6 +23,10 @@ import 'state_views.dart';
 ///
 /// เงื่อนไขที่ใช้โหลดเปลี่ยนได้ เช่น เลือกวันอื่น ให้ใส่ key: ValueKey(วันที่) จะได้โหลดใหม่
 /// ใน load ห้ามเรียกคำสั่งที่แก้ข้อมูล ไม่งั้นจะโหลดวนไม่จบ
+///
+/// หน้าแก้ไขที่มีช่องพิมพ์ ให้แยกฟอร์มเป็น StatefulWidget ของตัวเอง แล้วใส่ค่าเดิมให้ controller
+/// ใน initState ของฟอร์ม เช่น `builder: (context, patient) => _PatientForm(patient: patient)`
+/// ห้ามใส่ค่าใน load หรือ builder เพราะทำงานใหม่ทุกครั้งที่โหลดใหม่ ข้อความที่พิมพ์ค้างจะหาย
 class AsyncView<T> extends StatefulWidget {
   const AsyncView({
     super.key,
@@ -41,7 +48,7 @@ class AsyncView<T> extends StatefulWidget {
 class _AsyncViewState<T> extends State<AsyncView<T>> {
   T? _data;
   bool _hasData = false;
-  Object? _error;
+  AppException? _error;
   int _latestRound = 0;
 
   @override
@@ -60,11 +67,15 @@ class _AsyncViewState<T> extends State<AsyncView<T>> {
   Future<void> _load() async {
     final round = ++_latestRound;
     T? data;
-    Object? error;
+    AppException? error;
     try {
       data = await widget.load();
-    } catch (caught) {
+    } on AppException catch (caught) {
       error = caught;
+    } catch (caught, stack) {
+      // ไม่ใช่เรื่องเน็ตหรือเซิร์ฟเวอร์ แต่โค้ดของเราผิด แสดงตัวแดงใน console ว่าผิดบรรทัดไหน
+      FlutterError.reportError(FlutterErrorDetails(exception: caught, stack: stack));
+      error = const AppException('แอปทำงานผิดพลาด กรุณาลองใหม่');
     }
     // หน้าปิดไปแล้ว หรือมีรอบใหม่กว่าเริ่มไปแล้ว ผลรอบนี้ไม่ใช้
     if (!mounted || round != _latestRound) return;
@@ -77,12 +88,6 @@ class _AsyncViewState<T> extends State<AsyncView<T>> {
     });
   }
 
-  /// ดึงหน้าลง ถ้าไม่สำเร็จให้ข้อมูลเดิมอยู่ต่อ แล้วบอกสาเหตุด้านล่างจอ
-  Future<void> _refresh() async {
-    await _load();
-    if (mounted && _hasData && _error != null) showMessage(context, '$_error', isError: true);
-  }
-
   void _retry() {
     setState(() => _error = null); // กลับไปแสดงวงกลมหมุนระหว่างลองใหม่
     _load();
@@ -93,9 +98,28 @@ class _AsyncViewState<T> extends State<AsyncView<T>> {
     if (_hasData) {
       final data = _data as T;
       final isEmpty = widget.isEmpty?.call(data) ?? false;
-      return RefreshIndicator(
-        onRefresh: _refresh,
-        child: isEmpty ? _ScrollableCenter(child: widget.empty) : widget.builder(context, data),
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_error != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(AppSizes.page, AppSizes.gap, AppSizes.page, 0),
+              child: InfoBox(
+                message: 'โหลดข้อมูลล่าสุดไม่ได้ กำลังแสดงข้อมูลเดิม: $_error',
+                tone: Tone.yellow,
+                icon: Icons.cloud_off_outlined,
+              ),
+            ),
+          Flexible(
+            child: RefreshIndicator(
+              onRefresh: _load,
+              child: isEmpty
+                  ? _ScrollableCenter(child: widget.empty)
+                  : widget.builder(context, data),
+            ),
+          ),
+        ],
       );
     }
     if (_error != null) {
@@ -116,13 +140,17 @@ class _ScrollableCenter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
-      builder: (context, constraints) => SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: constraints.maxHeight),
-          child: Center(child: child),
-        ),
-      ),
+      builder: (context, constraints) {
+        // อยู่ใน ListView อีกที เช่น รายการบอร์ดในฟอร์ม C08 ตัวนอกเลื่อนให้อยู่แล้ว
+        if (!constraints.hasBoundedHeight) return Center(child: child);
+        return SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Center(child: child),
+          ),
+        );
+      },
     );
   }
 }

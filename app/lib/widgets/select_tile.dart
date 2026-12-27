@@ -39,29 +39,32 @@ class SelectTile extends StatelessWidget {
       (false, true) => Icons.radio_button_checked,
       (false, false) => Icons.radio_button_unchecked,
     }, color: selected ? AppColors.primary : AppColors.textSecondary);
-    return Semantics(
-      checked: selected, // ให้โปรแกรมอ่านหน้าจอบอกได้ว่าเลือกอยู่หรือไม่
-      inMutuallyExclusiveGroup: !multiple,
-      child: AppCard(
-        onTap: onTap,
-        color: selected ? AppColors.selected : AppColors.surface,
-        borderColor: selected ? AppColors.primary : AppColors.border,
-        child: Row(
-          children: [
-            if (!multiple) ...[mark, const SizedBox(width: 12)],
-            if (leading != null) ...[leading!, const SizedBox(width: 12)],
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: text.titleMedium),
-                  if (subtitle != null) Text(subtitle!, style: text.bodySmall),
-                ],
+    // MergeSemantics ให้โปรแกรมอ่านหน้าจออ่านชื่อพร้อมบอกว่าเลือกอยู่หรือไม่ในครั้งเดียว
+    return MergeSemantics(
+      child: Semantics(
+        checked: selected,
+        inMutuallyExclusiveGroup: !multiple,
+        child: AppCard(
+          onTap: onTap,
+          color: selected ? AppColors.selected : AppColors.surface,
+          borderColor: selected ? AppColors.primary : AppColors.border,
+          child: Row(
+            children: [
+              if (!multiple) ...[mark, const SizedBox(width: 12)],
+              if (leading != null) ...[leading!, const SizedBox(width: 12)],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: text.titleMedium),
+                    if (subtitle != null) Text(subtitle!, style: text.bodySmall),
+                  ],
+                ),
               ),
-            ),
-            if (trailing != null) ...[const SizedBox(width: 8), trailing!],
-            if (multiple) ...[const SizedBox(width: 8), mark],
-          ],
+              if (trailing != null) ...[const SizedBox(width: 8), trailing!],
+              if (multiple) ...[const SizedBox(width: 8), mark],
+            ],
+          ),
         ),
       ),
     );

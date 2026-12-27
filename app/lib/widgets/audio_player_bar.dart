@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../data/repos.dart';
 import '../theme.dart';
 import '../utils/format.dart';
 import 'dialogs.dart';
@@ -8,19 +9,20 @@ import 'dialogs.dart';
 /// ตัวเล่นเสียงหนึ่งไฟล์: ปุ่มเล่นหรือหยุด แถบความคืบหน้า และเวลา
 /// กดเล่นอันใหม่ อันเดิมจะหยุดเอง
 ///
-/// AudioPlayerBar(load: () => Repos.audio.file(alert.audioFilename))
+/// AudioPlayerBar(filename: alert.audioFilename)
+///
+/// เหตุที่ไม่มีไฟล์เสียง (audioFilename ว่าง) ให้แสดงข้อความแทน ไม่ต้องใส่ตัวนี้
 class AudioPlayerBar extends StatefulWidget {
-  const AudioPlayerBar({
-    super.key,
-    required this.load,
+  AudioPlayerBar({
+    required this.filename,
     this.color = AppColors.primary,
     this.iconColor = Colors.white,
     this.trackColor = AppColors.border,
     this.textColor = AppColors.textSecondary,
-  });
+  }) : super(key: ValueKey(filename)); // ไฟล์เปลี่ยนต้องได้ตัวเล่นใหม่ ไม่งั้นเล่นเสียงของแถวเดิม
 
-  /// ขอที่อยู่ไฟล์เสียง ถูกเรียกตอนกดเล่นครั้งแรกเท่านั้น
-  final Future<Uri> Function() load;
+  /// ชื่อไฟล์เสียง โหลดตอนกดเล่นครั้งแรกเท่านั้น
+  final String filename;
 
   // สีเปลี่ยนได้ เพราะหน้า C02 พื้นเป็นสีแดง
   final Color color;
@@ -63,7 +65,8 @@ class _AudioPlayerBarState extends State<AudioPlayerBar> {
     setState(() => _loading = true);
     final player = AudioPlayer();
     try {
-      await player.setAudioSource(AudioSource.uri(await widget.load()));
+      final file = await Repos.audio.file(widget.filename);
+      await player.setAudioSource(AudioSource.uri(file));
       if (!mounted) {
         await player.dispose();
         return null;
@@ -102,10 +105,10 @@ class _AudioPlayerBarState extends State<AudioPlayerBar> {
               tooltip: playing ? 'หยุดเสียง' : 'ฟังเสียง',
               onPressed: _loading ? null : _onPressed,
               icon: _loading
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 20,
                       height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
+                      child: CircularProgressIndicator(strokeWidth: 2, color: widget.color),
                     )
                   : Icon(playing ? Icons.pause : Icons.play_arrow),
             );
