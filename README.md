@@ -31,6 +31,7 @@
 3. clone แล้วเปิด Claude Code ในโฟลเดอร์นั้น
 
    ```powershell
+   mkdir C:\dev -Force
    cd C:\dev
    git clone <ลิงก์ repo>
    cd evr-mobile

@@ -28,12 +28,12 @@ API ในหัวข้อ "มีแล้ว" ทดลองเรียก
 
 | API | ใช้ในหน้า | ส่งไป | ได้กลับ |
 |---|---|---|---|
-| `POST /api/auth/login` | G01 | `{email, password}` | `{message, token, user:{name,email,role}}` · ไม่ถูก 401 · ยังไม่ยืนยันอีเมล 403 |
+| `POST /api/auth/login` | G01 | `{email, password}` | `{message, token, user:{name,email,role}}` ใน `user` ไม่มี `id` ต้องเก็บ token แล้วเรียก `GET /api/user/profile` ต่อ · ไม่ถูก 401 · ยังไม่ยืนยันอีเมล 403 |
 | `POST /api/auth/register` | G02 | `{name, email, password}` | 201 `{message, email}` · ซ้ำหรือรหัสสั้นกว่า 6 ตัว 400 |
-| `POST /api/auth/forgot-password` | G04 | `{email}` | 200 เสมอ แล้วส่งลิงก์ทางอีเมล (ใช้ได้ 1 ชั่วโมง เปิดหน้าเว็บโปรเจกต์ 1) |
+| `POST /api/auth/forgot-password` | - | `{email}` | 200 เสมอ แล้วส่งลิงก์ทางอีเมล (ใช้ได้ 1 ชั่วโมง เปิดหน้าเว็บโปรเจกต์ 1) แอปใช้ `forgot-code` แทน |
 | `POST /api/auth/reset-password` | - | `{token, new_password}` | 200 หรือ 400 (หน้าเว็บใช้อยู่) |
 | `POST /api/auth/google` | G01 | `{id_token}` | เหมือน login |
-| `GET /api/user/profile` | C17 C18 A14 | - | `{id,name,email,role,phone,profileImage,isLineConnected,isTelegramConnected,notifyTelegram,...}` |
+| `GET /api/user/profile` | G01 C17 C18 A14 | - | `{id,name,email,role,phone,profileImage,isLineConnected,isTelegramConnected,notifyTelegram,...}` |
 | `PUT /api/user/profile` | C18 A14 | `{name?, phone?}` | `{message}` |
 | `POST /api/user/upload-profile` | C18 | ไฟล์ช่อง `profile_image` ไม่เกิน 5 MB (JPEG PNG WebP) | `{message, imageUrl}` |
 | `POST /api/user/telegram/link-token` | C17 | - | `{token, deep_link, expires_in}` เปิด `deep_link` เพื่อเชื่อม |
@@ -71,7 +71,7 @@ API ในหัวข้อ "มีแล้ว" ทดลองเรียก
 | `GET /api/admin/users` | A04 A11 | - | รายชื่อผู้ใช้ทั้งหมด |
 | `PUT /api/admin/users/:id` | A12 | `{name, email, role, is_verified, is_linked_line, is_telegram_connected}` | เขียนทับทุกช่อง ช่องที่ไม่ส่งจะกลายเป็นค่าว่างหรือ false |
 | `DELETE /api/admin/users/:id` | A12 | - | |
-| `GET /api/admin/patients` | A02 A04 | - | มี `Caregivers` ของผู้ป่วยแต่ละคน |
+| `GET /api/admin/patients` | A02 A03 A04 | - | มี `Caregivers` ของผู้ป่วยแต่ละคน ไม่มี API ที่ขอทีละคน A03 กับ A04 จึงหาจากรายการนี้ |
 | `PUT /api/admin/patients/:id` | A04 | `{name, age, room_number, medical_condition, caregiver_ids:[2,3]}` | ไม่ส่ง `caregiver_ids` = ล้างผู้ดูแลทั้งหมด และมีบั๊กด้านล่าง |
 | `DELETE /api/admin/patients/:id` | A02 A03 | - | |
 
@@ -107,7 +107,7 @@ if len(input.CaregiverIDs) > 0 {
 | `GET /api/alerts/:id` | - | ข้อมูลเหตุครบชุดสำหรับ C02 C03 (ดูตัวอย่างด้านล่าง) |
 | `PUT /api/alerts/:id/acknowledge` | - | `{message, acknowledged_by_name, acknowledged_at}` · มีคนรับทราบไปแล้ว 409 พร้อมชื่อคนนั้น |
 | `PUT /api/alerts/:id/resolve` (เพิ่มของเดิม) | `{result?, finding?, action?}` | เหมือนเดิม ไม่ส่งอะไรมาต้องยังใช้ได้ เพราะเว็บเรียกแบบนั้น |
-| `GET /api/alerts` และ `/history` (เพิ่มช่อง) | - | เพิ่ม `acknowledged_by_name, acknowledged_at, resolved_by_name, resolved_at, result` |
+| `GET /api/alerts` และ `/history` (เพิ่มช่อง) | - | เพิ่ม `patient_id, acknowledged_by_name, acknowledged_at, resolved_by_name, resolved_at, result` (`patient_id` ใช้นับ "มีเหตุค้าง" ใน C06 และสีวงกลมของผู้ป่วย) |
 | `POST /api/user/fcm-token` | `{token, platform:"android"}` | `{message}` ส่งซ้ำได้ ไม่เกิดแถวใหม่ |
 | `DELETE /api/user/fcm-token` | `{token}` | `{message}` เรียกตอนออกจากระบบ |
 
@@ -132,16 +132,25 @@ if len(input.CaregiverIDs) > 0 {
 - ใช้ไฟล์ service account จาก Firebase บอกที่อยู่ไฟล์ผ่าน `FIREBASE_SERVICE_ACCOUNT_FILE` ใน `.env` ถ้าไม่ได้ตั้งไว้ให้ข้ามการส่ง อย่าให้เซิร์ฟเวอร์ล้ม
 - ดูวิธีของอาจารย์ที่ `server/src/services/push.js` และ `app/lib/services/push_service.dart` ในแอปตัวอย่าง
 - ใช้ฟังก์ชันส่งเดียวกันนี้กับประกาศ (กิต) และบอร์ดออฟไลน์ (`UpdateDevices` ตอนได้สถานะ offline)
+- ทุกข้อความต้องใส่ช่องแจ้งเตือน `android.notification.channel_id` ตามตารางนี้ ถ้าไม่ใส่ Android จะใช้ช่อง `emergency` ประกาศธรรมดาจะดังเหมือนเหตุฉุกเฉิน
+
+| เรื่อง | `data` (ค่าทุกช่องเป็นข้อความ) | `channel_id` | แตะแล้วเปิด |
+|---|---|---|---|
+| เกิดเหตุ | `{"type":"emergency","alert_id":"40"}` | `emergency` | C02 |
+| ปิดเหตุแล้ว | `{"type":"resolved","alert_id":"40"}` | `announcement` | C03 |
+| บอร์ดออฟไลน์ | `{"type":"device","patient_id":"3"}` | `device` | C07 |
+| ประกาศ | `{"type":"announcement","announcement_id":"2"}` | `announcement` | C05 |
 
 ### อัง: ผู้ป่วย บันทึกการดูแล และบัญชี
 
 | API | ส่งไป | ได้กลับ |
 |---|---|---|
 | ผู้ป่วยเดิมทุกเส้น (เพิ่มช่อง) | `relativeName, relativePhone` | `RelativeName, RelativePhone` |
+| `POST /api/patients/register` (เพิ่มช่อง) | - | เพิ่ม `patient` ที่เพิ่งสร้าง แอปใช้ `id` เปิดหน้า C07 ต่อ |
 | `GET /api/care-notes?patient_id=1` | - | `[{id, patient_id, category, noted_at, detail, author_id, author_name}]` ใหม่สุดก่อน |
 | `POST /api/care-notes` | `{client_id, patient_id, category, noted_at, detail}` | 201 พร้อมบันทึกที่สร้าง · `client_id` ซ้ำให้ตอบของเดิม ไม่สร้างใหม่ |
 | `PUT /api/care-notes/:id` · `DELETE /api/care-notes/:id` | `{category, noted_at, detail}` | เฉพาะเจ้าของบันทึก คนอื่น 403 |
-| `GET /api/devices/available` | - | `[{id, mac_address, zone, last_seen}]` บอร์ดที่ออนไลน์และยังไม่ผูก |
+| `GET /api/devices/available` | - | `[{id, mac_address, status, is_active, name, zone, created_at, last_seen}]` บอร์ดที่ออนไลน์และยังไม่ผูก |
 | `POST /api/patients/:id/devices` | `{device_id, device_name}` | ผูกบอร์ดกับผู้ป่วยที่มีอยู่แล้ว |
 | `DELETE /api/patients/:id/devices/:deviceId` | - | ยกเลิกการผูก |
 | `POST /api/auth/register` (เพิ่มช่อง) | `phone?` | เหมือนเดิม |
@@ -165,6 +174,8 @@ if len(input.CaregiverIDs) > 0 {
 | `GET /api/admin/response-times?month=2026-11` | - | `{total, waiting, average_seconds, by_caregiver:[{user_id,name,count,average_seconds}]}` ต้องรอ API รับทราบเหตุของนนท์ |
 | `PUT /api/user/password` | `{old_password, new_password}` | รหัสเดิมผิด 400 |
 | `POST /api/auth/forgot-code` · `POST /api/auth/reset-with-code` | `{email}` · `{email, code, new_password}` | รหัส 6 หลักทางอีเมล หมดอายุใน 10 นาที ผิดได้ไม่เกิน 5 ครั้ง |
+
+`GET /api/admin/summary` ตอบแค่ตัวเลข ส่วนรายการที่ต้องดำเนินการของ A01 ให้แอปคำนวณเองจาก `/api/devices` `/api/admin/patients` `/api/alerts/history` แบบเดียวกับใน `admin_mock.dart`
 
 ## เปิด backend ในเครื่องเรา
 

@@ -247,7 +247,7 @@
 
 - บันทึก → กลับหน้า A02
 
-**ข้อมูล** `UserRepository.caregivers` · `PatientRepository.assign`
+**ข้อมูล** `PatientRepository.listAll` (หาผู้ป่วยตาม id) · `UserRepository.caregivers` · `PatientRepository.assign`
 
 **ระวัง**
 
@@ -284,7 +284,7 @@
 - ซิงก์ล่าสุด จำนวนผู้ป่วยและเหตุที่เก็บไว้ ขนาดฐานข้อมูล
 - รายการงานรอส่ง และปุ่มลองส่งอีกครั้ง
 
-**ข้อมูล** ตาราง `pending_action` `patient_cache` `alert_cache`
+**ข้อมูล** `LocalDataRepository.summary / pendingActions / retryPending` (ตาราง `pending_action` `patient_cache` `alert_cache` ในเครื่อง)
 
 **ระวัง**
 
@@ -309,11 +309,12 @@
 
 - ชื่อผู้ดูแล → `/admin/patient/:id/caregivers`
 
-**ข้อมูล** `PatientRepository.byId / update`
+**ข้อมูล** `PatientRepository.listAll` (หาผู้ป่วยตาม id) `/ update / adminDelete`
 
 **ระวัง**
 
 - ใช้ `PUT /api/patients/:id` ซึ่งผู้ดูแลระบบใช้ได้และแก้เพศได้ อย่าใช้ `PUT /api/admin/patients/:id` ในหน้านี้ เพราะถ้าไม่ส่ง `caregiver_ids` ผู้ดูแลจะถูกล้างหมด
+- ฟอร์มนี้ไม่มีชื่อและเบอร์ญาติ ให้ส่งค่าเดิมของผู้ป่วยไปด้วย ไม่งั้นเบอร์ญาติจะหาย
 
 ### G02 สมัครสมาชิก
 
