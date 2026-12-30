@@ -105,7 +105,7 @@ if len(input.CaregiverIDs) > 0 {
 | API | ส่งไป | ได้กลับ |
 |---|---|---|
 | `GET /api/alerts/:id` | - | ข้อมูลเหตุครบชุดสำหรับ C02 C03 (ดูตัวอย่างด้านล่าง) |
-| `PUT /api/alerts/:id/acknowledge` | - | `{message, acknowledged_by_name, acknowledged_at}` · มีคนรับทราบไปแล้ว 409 ใส่ชื่อในข้อความเลย เช่น `{"error": "คุณกมล ศรีงาม รับทราบไปแล้วเมื่อ 14:32 น."}` เพราะแอปแสดงข้อความนี้ตรง ๆ |
+| `PUT /api/alerts/:id/acknowledge` | `{acknowledged_at?}` ใส่เฉพาะตอนส่งงานค้าง คือเวลาที่กดจริง | `{message, acknowledged_by_name, acknowledged_at}` · มีคนรับทราบไปแล้ว 409 ใส่ชื่อในข้อความเลย เช่น `{"error": "คุณกมล ศรีงาม รับทราบไปแล้วเมื่อ 14:32 น."}` เพราะแอปแสดงข้อความนี้ตรง ๆ |
 | `PUT /api/alerts/:id/resolve` (เพิ่มของเดิม) | `{result?, finding?, action?}` | เหมือนเดิม ไม่ส่งอะไรมาต้องยังใช้ได้ เพราะเว็บเรียกแบบนั้น |
 | `GET /api/alerts` และ `/history` (เพิ่มช่อง) | - | เพิ่ม `patient_id, acknowledged_by_name, acknowledged_at, resolved_by_name, resolved_at, result` (`patient_id` ใช้นับ "มีเหตุค้าง" ใน C06 และสีวงกลมของผู้ป่วย) |
 | `POST /api/user/fcm-token` | `{token, platform:"android"}` | `{message}` ส่งซ้ำได้ ไม่เกิดแถวใหม่ |
@@ -126,7 +126,7 @@ if len(input.CaregiverIDs) > 0 {
 
 ระวัง: รับทราบแล้วต้องคง `status` เป็น `needs_help` ไว้ ถ้าเปลี่ยน เว็บของโปรเจกต์ 1 จะเลิกแสดงเหตุนั้นทั้งที่ยังไม่มีใครปิด
 
-**การส่ง Push** เซิร์ฟเวอร์ส่งข้อความผ่าน Firebase Cloud Messaging (FCM บริการส่งแจ้งเตือนของ Google) ถึงผู้ดูแลทุกคนของผู้ป่วยคนนั้น ในจุดที่สร้างเหตุใหม่ (`SaveEmergencyAudio` และ `CreateAlert`)
+**การส่ง Push** เซิร์ฟเวอร์ส่งข้อความผ่าน Firebase Cloud Messaging (FCM บริการส่งแจ้งเตือนของ Google) ถึงผู้ดูแลทุกคนของผู้ป่วยคนนั้น ในจุดที่สร้างเหตุใหม่ (`SaveEmergencyAudio` และ `CreateAlert`) และตอนปิดเหตุ (`ResolveAlert`)
 
 - ใส่ `data` เป็นข้อความล้วน เช่น `{"type":"emergency","alert_id":"40"}` แอปใช้เลือกหน้าที่จะเปิด
 - ใช้ไฟล์ service account จาก Firebase บอกที่อยู่ไฟล์ผ่าน `FIREBASE_SERVICE_ACCOUNT_FILE` ใน `.env` ถ้าไม่ได้ตั้งไว้ให้ข้ามการส่ง อย่าให้เซิร์ฟเวอร์ล้ม
@@ -140,6 +140,7 @@ if len(input.CaregiverIDs) > 0 {
 | ปิดเหตุแล้ว | `{"type":"resolved","alert_id":"40"}` | `announcement` | C03 |
 | บอร์ดออฟไลน์ | `{"type":"device","patient_id":"3"}` | `device` | C07 |
 | ประกาศ | `{"type":"announcement","announcement_id":"2"}` | `announcement` | C05 |
+| มีคนรับทราบแล้ว | `{"type":"acknowledged","alert_id":"40"}` | ไม่ใส่ เพราะไม่แสดงข้อความ | ไม่มี ใช้ยกเลิกการเตือนซ้ำ 2 นาทีในเครื่องของผู้ดูแลคนอื่น |
 
 ### อัง: ผู้ป่วย บันทึกการดูแล และบัญชี
 
@@ -155,7 +156,7 @@ if len(input.CaregiverIDs) > 0 {
 | `DELETE /api/patients/:id/devices/:deviceId` | - | ยกเลิกการผูก |
 | `POST /api/auth/register` (เพิ่มช่อง) | `phone?` | เหมือนเดิม |
 | `POST /api/auth/resend-verification` | `{email}` | 200 เสมอ ไม่ถี่กว่า 10 นาทีต่ออีเมล |
-| `DELETE /api/user/account` | `{password}` | ลบข้อมูลส่วนตัวออกจริง ไม่ใช่ลบแบบซ่อน เพราะเป็นเงื่อนไขของ Google Play · รหัสผิด 400 ห้ามใช้ 401 เพราะแอปจะเข้าใจว่าบัตรผ่านหมดอายุแล้วพาออกจากระบบ |
+| `DELETE /api/user/account` | `{password}` | ลบข้อมูลส่วนตัวออกจริง ไม่ใช่ลบแบบซ่อน เพราะเป็นเงื่อนไขของ Google Play · รหัสผิด 400 ห้ามใช้ 401 เพราะแอปจะเข้าใจว่าบัตรผ่านหมดอายุแล้วพาออกจากระบบ · บัญชีที่สมัครด้วย Google ไม่มีรหัสผ่าน ให้ตอบ 400 พร้อมข้อความให้ไปตั้งรหัสที่หน้าลืมรหัสผ่านก่อน |
 
 `category` มี 4 ค่า: `vital` วัดสัญญาณชีพ · `food_med` อาหาร/ยา · `symptom` อาการ · `other` อื่น ๆ
 `client_id` คือรหัสสุ่มที่แอปสร้างตอนบันทึก ใช้กันข้อมูลซ้ำเวลาส่งงานค้างหลังเน็ตกลับมา
@@ -167,12 +168,12 @@ if len(input.CaregiverIDs) > 0 {
 | `POST /api/devices` (เพิ่มช่อง) | `{mac_address, name?, zone?}` | เหมือนเดิม |
 | `GET /api/devices/:id` | - | ข้อมูลบอร์ด + ผู้ป่วยที่ผูก + วันที่ลงทะเบียน |
 | `PUT /api/devices/:id` · `DELETE /api/devices/:id` | `{name, zone, is_active}` | เฉพาะผู้ดูแลระบบ |
-| `GET /api/announcements` | - | ประกาศที่ผู้ใช้คนนี้เห็นได้ |
-| `POST /api/announcements/:id/read` | - | บันทึกว่าอ่านแล้ว (ของเสริม) |
+| `GET /api/announcements` | - | `[{id, title, body, push_sent, created_at, read_count, audience_count}]` ใหม่สุดก่อน |
+| `POST /api/announcements/:id/read` | - | บันทึกว่าอ่านแล้ว ใช้นับ `read_count` ในหน้า A09 |
 | `POST /api/admin/announcements` · `PUT` · `DELETE /:id` | `{title, body, send_push}` | เฉพาะผู้ดูแลระบบ |
 | `GET /api/admin/summary` | - | `{users:{total,caregivers,admins}, patients:{total,unassigned}, devices:{total,online,offline,inactive}, alerts:{today,unresolved}}` |
 | `GET /api/admin/response-times?month=2026-11` | - | `{total, waiting, average_seconds, by_caregiver:[{user_id,name,count,average_seconds}]}` ต้องรอ API รับทราบเหตุของนนท์ |
-| `PUT /api/user/password` | `{old_password, new_password}` | รหัสเดิมผิด 400 |
+| `PUT /api/user/password` | `{old_password, new_password}` | รหัสเดิมผิด 400 · บัญชี Google ที่ยังไม่มีรหัสผ่านตอบ 400 แบบเดียวกับการลบบัญชี |
 | `POST /api/auth/forgot-code` · `POST /api/auth/reset-with-code` | `{email}` · `{email, code, new_password}` | รหัส 6 หลักทางอีเมล หมดอายุใน 10 นาที ผิดได้ไม่เกิน 5 ครั้ง |
 
 `GET /api/admin/summary` ตอบแค่ตัวเลข ส่วนรายการที่ต้องดำเนินการของ A01 ให้แอปคำนวณเองจาก `/api/devices` `/api/admin/patients` `/api/alerts/history` แบบเดียวกับใน `admin_mock.dart`

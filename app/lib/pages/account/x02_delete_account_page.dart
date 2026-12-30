@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../widgets/placeholder_page.dart';
 
 /// X02 ลบบัญชี · เจ้าของ: อัง
-/// ไม่มีภาพ mockup · รายละเอียด: docs/people/ang.md
+/// ภาพ: design/mockup/X02_delete_account.png · รายละเอียด: docs/people/ang.md
 class DeleteAccountPage extends StatelessWidget {
   const DeleteAccountPage({super.key});
 

@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 1. หาแถวของ $ARGUMENTS ใน `docs/pages.md` ได้เจ้าของ route ไฟล์ และชื่อ class
 2. ถ้าคนที่กำลังคุยไม่ใช่เจ้าของ ให้บอกและถามก่อนว่าจะทำแทนจริงไหม
-3. อ่านหัวข้อของหน้านี้ในคู่มือของเจ้าของ (`docs/people/`) และเปิดภาพ `design/mockup/$ARGUMENTS*.png` หน้า X01 กับ X02 ไม่มีภาพ ให้ทำตามสไตล์หน้าอื่น
+3. อ่านหัวข้อของหน้านี้ในคู่มือของเจ้าของ (`docs/people/`) และเปิดภาพ `design/mockup/$ARGUMENTS*.png`
 4. อ่าน `app/lib/pages/auth/g01_login_page.dart` เป็นแบบ และดูว่ามี widget กลางอะไรใช้ได้แล้วใน `widgets/`
 5. `git switch main`, `git pull`, แล้วสร้าง branch `page/<รหัสตัวเล็ก>`
 
